@@ -19,6 +19,10 @@
         "addQuarkPattern": "Add {{quark}} quark to the bag",
         "spin": "Total spin",
         "clear": "Empty the bag"
+      },
+      "keyboardHelp": {
+        "addQuarkHelp": "Add the focused quark or antiquark to the bag",
+        "paletteTitle": "Quark palette"
       }
     },
     "eightfoldWay": {

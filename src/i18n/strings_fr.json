@@ -19,6 +19,10 @@
         "addQuarkPattern": "Ajouter le quark {{quark}} au sac",
         "spin": "Spin total",
         "clear": "Vider le sac"
+      },
+      "keyboardHelp": {
+        "addQuarkHelp": "Ajouter le quark ou antiquark ciblé au sac",
+        "paletteTitle": "Palette de quarks"
       }
     },
     "eightfoldWay": {

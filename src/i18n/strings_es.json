@@ -19,6 +19,10 @@
         "addQuarkPattern": "Añadir el quark {{quark}} a la bolsa",
         "spin": "Espín total",
         "clear": "Vaciar la bolsa"
+      },
+      "keyboardHelp": {
+        "addQuarkHelp": "Añadir el quark o antiquark enfocado a la bolsa",
+        "paletteTitle": "Paleta de quarks"
       }
     },
     "eightfoldWay": {
