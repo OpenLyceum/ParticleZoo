@@ -50,6 +50,9 @@
       "currentDetailsBoundPattern": "The pair is {{r}} femtometres apart; the field stores {{energy}} MeV.",
       "controls": {
         "preset": "Starting meson",
+        "presetPiPlus": "pi plus",
+        "presetKPlus": "K plus",
+        "presetJpsi": "J psi",
         "separation": "Quark separation",
         "rejoin": "Rejoin the pair"
       }
@@ -121,12 +124,7 @@
     "boson": "boson",
     "stable": "stable",
     "massPattern": "{{value}} MeV/c²",
-    "lifetimePattern": "τ = {{value}} s",
-    "up": "up",
-    "down": "down",
-    "strange": "strange",
-    "charm": "charm",
-    "bottom": "bottom"
+    "lifetimePattern": "τ = {{value}} s"
   },
   "hadronBuilder": {
     "quarks": "Quarks",
@@ -153,8 +151,6 @@
     "decuplet": "Decuplet (spin 3/2)",
     "octet": "Octet (spin ½)",
     "yearNote": "As known in 1962",
-    "strangenessAxis": "Strangeness S",
-    "chargePattern": "Q = {{value}}",
     "predictTitle": "Predict the missing particle",
     "quarkContent": "Quark content",
     "cycleQuarkPattern": "Quark {{slot}}: {{flavor}}. Activate to change.",
@@ -167,10 +163,7 @@
     "wrong": "✗",
     "massLadderTitle": "Mass vs strangeness",
     "stepPattern": "+{{value}} MeV",
-    "omegaRevealed": "Ω⁻ found at Brookhaven in 1964: sss, Q = −1, 1672 MeV/c². Gell-Mann had predicted about 1680.",
-    "contentHint": "The empty slot sits at S = −3.",
-    "chargeHint": "Charge follows from the quarks.",
-    "massHint": "Extend the equal steps down the triangle."
+    "omegaRevealed": "Ω⁻ found at Brookhaven in 1964: sss, Q = −1, 1672 MeV/c². Gell-Mann had predicted about 1680."
   },
   "confinement": {
     "presetTitle": "Starting meson",
@@ -183,7 +176,6 @@
     "plotTitle": "V(r) = σr, σ ≈ 1 GeV/fm",
     "plotTitleCoulomb": "V(r) = σr − 4αs ħc / 3r",
     "rAxis": "r (fm)",
-    "vAxis": "V (MeV)",
     "rejoin": "Start again",
     "antiquarkDragName": "Antiquark",
     "antiquarkDragTitle": "Move the antiquark",
@@ -208,7 +200,6 @@
     "muon": "Muon number L<sub>μ</sub>",
     "tau": "Tau number L<sub>τ</sub>",
     "strangeness": "Strangeness S",
-    "strangenessWeak": "changes by 1: weak only",
     "massDecayPattern": "Mass {{before}} → {{after}} MeV/c²",
     "massCollisionPattern": "Needs {{value}} MeV of extra kinetic energy",
     "massCollisionFree": "Releases {{value}} MeV",

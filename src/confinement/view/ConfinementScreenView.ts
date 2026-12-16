@@ -54,17 +54,17 @@ export class ConfinementScreenView extends ScreenView {
         {
           value: "piPlus",
           createNode: () => new Text("π⁺ = u d̄", { font: FONTS.CONTROL, fill: ParticleZooColors.textColorProperty }),
-          options: { accessibleName: "pi plus" },
+          options: { accessibleName: a11y.controls.presetPiPlusStringProperty },
         },
         {
           value: "kPlus",
           createNode: () => new Text("K⁺ = u s̄", { font: FONTS.CONTROL, fill: ParticleZooColors.textColorProperty }),
-          options: { accessibleName: "K plus" },
+          options: { accessibleName: a11y.controls.presetKPlusStringProperty },
         },
         {
           value: "jpsi",
           createNode: () => new Text("J/ψ = c c̄", { font: FONTS.CONTROL, fill: ParticleZooColors.textColorProperty }),
-          options: { accessibleName: "J psi" },
+          options: { accessibleName: a11y.controls.presetJpsiStringProperty },
         },
       ] as const,
       {

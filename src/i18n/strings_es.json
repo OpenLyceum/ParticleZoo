@@ -50,6 +50,9 @@
       "currentDetailsBoundPattern": "El par está separado {{r}} femtómetros; el campo almacena {{energy}} MeV.",
       "controls": {
         "preset": "Mesón inicial",
+        "presetPiPlus": "pi más",
+        "presetKPlus": "K más",
+        "presetJpsi": "J psi",
         "separation": "Separación de los quarks",
         "rejoin": "Volver a unir el par"
       }
@@ -121,12 +124,7 @@
     "boson": "bosón",
     "stable": "estable",
     "massPattern": "{{value}} MeV/c²",
-    "lifetimePattern": "τ = {{value}} s",
-    "up": "arriba",
-    "down": "abajo",
-    "strange": "extraño",
-    "charm": "encanto",
-    "bottom": "fondo"
+    "lifetimePattern": "τ = {{value}} s"
   },
   "hadronBuilder": {
     "quarks": "Quarks",
@@ -153,8 +151,6 @@
     "decuplet": "Decuplete (espín 3/2)",
     "octet": "Octete (espín ½)",
     "yearNote": "Tal como se conocía en 1962",
-    "strangenessAxis": "Extrañeza S",
-    "chargePattern": "Q = {{value}}",
     "predictTitle": "Prediga la partícula que falta",
     "quarkContent": "Contenido de quarks",
     "cycleQuarkPattern": "Quark {{slot}}: {{flavor}}. Active para cambiar.",
@@ -167,10 +163,7 @@
     "wrong": "✗",
     "massLadderTitle": "Masa según la extrañeza",
     "stepPattern": "+{{value}} MeV",
-    "omegaRevealed": "Ω⁻ hallado en Brookhaven en 1964: sss, Q = −1, 1672 MeV/c². Gell-Mann había predicho unos 1680.",
-    "contentHint": "La casilla vacía está en S = −3.",
-    "chargeHint": "La carga se deduce de los quarks.",
-    "massHint": "Prolongue los escalones iguales hacia abajo del triángulo."
+    "omegaRevealed": "Ω⁻ hallado en Brookhaven en 1964: sss, Q = −1, 1672 MeV/c². Gell-Mann había predicho unos 1680."
   },
   "confinement": {
     "presetTitle": "Mesón inicial",
@@ -183,7 +176,6 @@
     "plotTitle": "V(r) = σr, σ ≈ 1 GeV/fm",
     "plotTitleCoulomb": "V(r) = σr − 4αs ħc / 3r",
     "rAxis": "r (fm)",
-    "vAxis": "V (MeV)",
     "rejoin": "Empezar de nuevo",
     "antiquarkDragName": "Antiquark",
     "antiquarkDragTitle": "Mover el antiquark",
@@ -208,7 +200,6 @@
     "muon": "Número muónico L<sub>μ</sub>",
     "tau": "Número tauónico L<sub>τ</sub>",
     "strangeness": "Extrañeza S",
-    "strangenessWeak": "cambia en 1: solo interacción débil",
     "massDecayPattern": "Masa {{before}} → {{after}} MeV/c²",
     "massCollisionPattern": "Requiere {{value}} MeV de energía cinética adicional",
     "massCollisionFree": "Libera {{value}} MeV",

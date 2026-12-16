@@ -50,6 +50,9 @@
       "currentDetailsBoundPattern": "La paire est séparée de {{r}} femtomètres ; le champ stocke {{energy}} MeV.",
       "controls": {
         "preset": "Méson de départ",
+        "presetPiPlus": "pi plus",
+        "presetKPlus": "K plus",
+        "presetJpsi": "J psi",
         "separation": "Séparation des quarks",
         "rejoin": "Réunir la paire"
       }
@@ -121,12 +124,7 @@
     "boson": "boson",
     "stable": "stable",
     "massPattern": "{{value}} MeV/c²",
-    "lifetimePattern": "τ = {{value}} s",
-    "up": "up",
-    "down": "down",
-    "strange": "étrange",
-    "charm": "charme",
-    "bottom": "beauté"
+    "lifetimePattern": "τ = {{value}} s"
   },
   "hadronBuilder": {
     "quarks": "Quarks",
@@ -153,8 +151,6 @@
     "decuplet": "Décuplet (spin 3/2)",
     "octet": "Octet (spin ½)",
     "yearNote": "Tel que connu en 1962",
-    "strangenessAxis": "Étrangeté S",
-    "chargePattern": "Q = {{value}}",
     "predictTitle": "Prédire la particule manquante",
     "quarkContent": "Contenu en quarks",
     "cycleQuarkPattern": "Quark {{slot}} : {{flavor}}. Activez pour changer.",
@@ -167,10 +163,7 @@
     "wrong": "✗",
     "massLadderTitle": "Masse selon l’étrangeté",
     "stepPattern": "+{{value}} MeV",
-    "omegaRevealed": "Ω⁻ découvert à Brookhaven en 1964 : sss, Q = −1, 1672 MeV/c². Gell-Mann avait prédit environ 1680.",
-    "contentHint": "La case vide est à S = −3.",
-    "chargeHint": "La charge découle des quarks.",
-    "massHint": "Prolongez les marches égales vers le bas du triangle."
+    "omegaRevealed": "Ω⁻ découvert à Brookhaven en 1964 : sss, Q = −1, 1672 MeV/c². Gell-Mann avait prédit environ 1680."
   },
   "confinement": {
     "presetTitle": "Méson de départ",
@@ -183,7 +176,6 @@
     "plotTitle": "V(r) = σr, σ ≈ 1 GeV/fm",
     "plotTitleCoulomb": "V(r) = σr − 4αs ħc / 3r",
     "rAxis": "r (fm)",
-    "vAxis": "V (MeV)",
     "rejoin": "Recommencer",
     "antiquarkDragName": "Antiquark",
     "antiquarkDragTitle": "Déplacer l’antiquark",
@@ -208,7 +200,6 @@
     "muon": "Nombre muonique L<sub>μ</sub>",
     "tau": "Nombre tauique L<sub>τ</sub>",
     "strangeness": "Étrangeté S",
-    "strangenessWeak": "varie de 1 : interaction faible seulement",
     "massDecayPattern": "Masse {{before}} → {{after}} MeV/c²",
     "massCollisionPattern": "Exige {{value}} MeV d’énergie cinétique en plus",
     "massCollisionFree": "Libère {{value}} MeV",
