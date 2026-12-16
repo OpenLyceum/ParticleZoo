@@ -1,10 +1,10 @@
 {
   "title": "Particle Zoo",
   "screens": {
-    "hadronBuilder": "Hadron Builder",
-    "eightfoldWay": "Eightfold Way",
+    "hadronBuilder": "Constructor de hadrones",
+    "eightfoldWay": "Vía óctuple",
     "confinement": "Confinement",
-    "reactionCourt": "Reaction Court"
+    "reactionCourt": "Pista de reacciones"
   },
   "a11y": {
     "hadronBuilder": {
