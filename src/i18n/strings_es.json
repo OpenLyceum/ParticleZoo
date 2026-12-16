@@ -3,7 +3,7 @@
   "screens": {
     "hadronBuilder": "Constructor de hadrones",
     "eightfoldWay": "Vía óctuple",
-    "confinement": "Confinement",
+    "confinement": "Confinamiento",
     "reactionCourt": "Pista de reacciones"
   },
   "a11y": {
