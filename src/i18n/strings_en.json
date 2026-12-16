@@ -23,6 +23,9 @@
       "keyboardHelp": {
         "addQuarkHelp": "Add the focused quark or antiquark to the bag",
         "paletteTitle": "Quark palette"
+      },
+      "responses": {
+        "bagUpdatedPattern": "Bag updated: {{contents}}. {{result}}"
       }
     },
     "eightfoldWay": {
@@ -39,6 +42,11 @@
         "mass": "Predicted mass",
         "check": "Check the prediction",
         "reveal": "Reveal the missing particle"
+      },
+      "responses": {
+        "predictionAllCorrect": "Prediction matches the omega-minus on quark content, charge, and mass.",
+        "predictionNeedsAdjustment": "Prediction checked; adjust any mismatched quark content, charge, or mass.",
+        "omegaRevealed": "Omega-minus revealed: three strange quarks, charge minus one, mass 1672 MeV."
       }
     },
     "confinement": {
@@ -55,6 +63,9 @@
         "presetJpsi": "J psi",
         "separation": "Quark separation",
         "rejoin": "Rejoin the pair"
+      },
+      "responses": {
+        "pairRejoined": "Quark-antiquark pair rejoined inside the colour flux tube."
       }
     },
     "reactionCourt": {
@@ -74,6 +85,9 @@
         "diagram": "Show or hide the quark diagram",
         "bosonPattern": "Exchanged boson: {{value}}. Activate to change.",
         "slotPattern": "Missing line: {{value}}. Activate to change."
+      },
+      "responses": {
+        "verdictUpdatedPattern": "Reaction updated: {{reaction}}. {{verdict}}"
       }
     }
   },

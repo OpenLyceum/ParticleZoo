@@ -23,6 +23,9 @@
       "keyboardHelp": {
         "addQuarkHelp": "Ajouter le quark ou antiquark ciblé au sac",
         "paletteTitle": "Palette de quarks"
+      },
+      "responses": {
+        "bagUpdatedPattern": "Sac mis à jour : {{contents}}. {{result}}"
       }
     },
     "eightfoldWay": {
@@ -39,6 +42,11 @@
         "mass": "Masse prédite",
         "check": "Vérifier la prédiction",
         "reveal": "Révéler la particule manquante"
+      },
+      "responses": {
+        "predictionAllCorrect": "La prédiction correspond à l’oméga moins pour le contenu en quarks, la charge et la masse.",
+        "predictionNeedsAdjustment": "Prédiction vérifiée ; ajustez le contenu en quarks, la charge ou la masse qui ne correspond pas.",
+        "omegaRevealed": "Oméga moins révélé : trois quarks étranges, charge moins un, masse 1672 MeV."
       }
     },
     "confinement": {
@@ -55,6 +63,9 @@
         "presetJpsi": "J psi",
         "separation": "Séparation des quarks",
         "rejoin": "Réunir la paire"
+      },
+      "responses": {
+        "pairRejoined": "Paire quark-antiquark réunie dans le tube de flux de couleur."
       }
     },
     "reactionCourt": {
@@ -74,6 +85,9 @@
         "diagram": "Afficher ou masquer le diagramme des quarks",
         "bosonPattern": "Boson échangé : {{value}}. Activez pour changer.",
         "slotPattern": "Ligne manquante : {{value}}. Activez pour changer."
+      },
+      "responses": {
+        "verdictUpdatedPattern": "Réaction mise à jour : {{reaction}}. {{verdict}}"
       }
     }
   },

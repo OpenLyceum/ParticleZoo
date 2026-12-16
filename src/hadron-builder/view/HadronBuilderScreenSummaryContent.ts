@@ -5,7 +5,9 @@
  * what they make.
  */
 import { DerivedProperty, PatternStringProperty } from "scenerystack/axon";
+import { StringUtils } from "scenerystack/phetcommon";
 import { ScreenSummaryContent } from "scenerystack/sim";
+import { Utterance } from "scenerystack/utterance-queue";
 import { quarkSymbol } from "../../common/model/quarks.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import type { HadronBuilderModel } from "../model/HadronBuilderModel.js";
@@ -35,14 +37,33 @@ export class HadronBuilderScreenSummaryContent extends ScreenSummaryContent {
               ? unknown
               : matches.map((p) => `${p.symbol}, ${describeParticle(p).name}`).join("; "),
     );
+    const currentDetailsProperty = new PatternStringProperty(a11y.currentDetailsPatternStringProperty, {
+      contents: contentsProperty,
+      result: resultProperty,
+    });
     super({
       playAreaContent: a11y.screenSummary.playAreaStringProperty,
       controlAreaContent: a11y.screenSummary.controlAreaStringProperty,
-      currentDetailsContent: new PatternStringProperty(a11y.currentDetailsPatternStringProperty, {
-        contents: contentsProperty,
-        result: resultProperty,
-      }),
+      currentDetailsContent: currentDetailsProperty,
       interactionHintContent: a11y.screenSummary.interactionHintStringProperty,
+    });
+
+    const bagUtterance = new Utterance();
+    const announceBag = (): void => {
+      bagUtterance.alert = StringUtils.fillIn(a11y.responses.bagUpdatedPatternStringProperty.value, {
+        contents: contentsProperty.value,
+        result: resultProperty.value,
+      });
+      this.addAccessibleContextResponse(bagUtterance);
+    };
+    model.bagProperty.lazyLink(announceBag);
+    model.spin2Property.lazyLink(announceBag);
+    this.disposeEmitter.addListener(() => {
+      model.bagProperty.unlink(announceBag);
+      model.spin2Property.unlink(announceBag);
+      currentDetailsProperty.dispose();
+      resultProperty.dispose();
+      contentsProperty.dispose();
     });
   }
 }
