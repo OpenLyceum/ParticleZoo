@@ -9,6 +9,7 @@ import { MASS_LADDER_NODE_SETTINGS } from "../../ParticleZooConstants.js";
 
 import { Multilink } from "scenerystack/axon";
 import { roundSymmetric, Vector2 } from "scenerystack/dot";
+import { StringUtils } from "scenerystack/phetcommon";
 import { Circle, Line, Node, Rectangle, Text } from "scenerystack/scenery";
 import { StringManager } from "../../i18n/StringManager.js";
 import ParticleZooColors from "../../ParticleZooColors.js";
@@ -79,7 +80,7 @@ export class MassLadderNode extends Node {
           children.push(
             new Line(x(row.s), y(row.m), x(next.s), y(next.m), { stroke: ParticleZooColors.textColorProperty }),
             new Text(
-              strings.stepPatternStringProperty.value.replace("{{value}}", `${roundSymmetric(next.m - row.m)}`),
+              StringUtils.fillIn(strings.stepPatternStringProperty, { value: `${roundSymmetric(next.m - row.m)}` }),
               {
                 font: FONTS.TICK,
                 fill: ParticleZooColors.textColorProperty,

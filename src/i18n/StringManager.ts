@@ -111,7 +111,7 @@ export class StringManager {
   }
 
   /** Particle names, keyed by Particle.nameKey. */
-  public getParticleNames() {
+  public getParticleStrings() {
     return stringProperties.particles;
   }
 
@@ -138,6 +138,11 @@ export class StringManager {
   /** Visible strings for the Reaction Court screen. */
   public getReactionCourtStrings() {
     return stringProperties.reactionCourt;
+  }
+
+  /** Accessibility strings for every screen, one group per screen key. */
+  public getA11yStrings() {
+    return stringProperties.a11y;
   }
 
   /**

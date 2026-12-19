@@ -1,4 +1,5 @@
 import { COURT_STRINGS_SETTINGS } from "../../ParticleZooConstants.js";
+
 /**
  * courtStrings.ts
  *
@@ -6,6 +7,7 @@ import { COURT_STRINGS_SETTINGS } from "../../ParticleZooConstants.js";
  * judgement, so the panels and the screen summary say the same thing.
  */
 
+import { StringUtils } from "scenerystack/phetcommon";
 import { formatScientific } from "../../common/model/formatting.js";
 import type { Particle } from "../../common/model/particleCatalog.js";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -43,10 +45,9 @@ export function verdictSentences(
   if (v.kind === "incomplete") {
     verdict = get("incompleteStringProperty");
   } else if (v.kind === "forbidden") {
-    verdict = get("forbiddenPatternStringProperty").replace(
-      "{{reasons}}",
-      v.reasons.map((r) => get(REASON_KEYS[r])).join("; "),
-    );
+    verdict = StringUtils.fillIn(get("forbiddenPatternStringProperty"), {
+      reasons: v.reasons.map((r) => get(REASON_KEYS[r])).join("; "),
+    });
   } else if (v.force === "weak") {
     verdict = get(v.flavorChanges ? "allowedWeakFlavorStringProperty" : "allowedWeakStringProperty");
   } else {
@@ -58,9 +59,10 @@ export function verdictSentences(
     measured =
       parent.lifetime === null
         ? get("stableNoteStringProperty")
-        : get("measuredPatternStringProperty")
-            .replace("{{particle}}", parent.symbol)
-            .replace("{{value}}", formatScientific(parent.lifetime));
+        : StringUtils.fillIn(get("measuredPatternStringProperty"), {
+            particle: parent.symbol,
+            value: formatScientific(parent.lifetime),
+          });
   }
   return { verdict, measured };
 }
@@ -70,11 +72,12 @@ export function energyLine(judgement: Judgement, before: readonly Particle[], af
   const total = (ps: readonly Particle[]) => ps.reduce((t, p) => t + p.mass, 0);
   const round = (m: number) => `${Number(m.toPrecision(COURT_STRINGS_SETTINGS.ROUND_SIGNIFICANT_FIGURES))}`;
   if (judgement.isDecay) {
-    return get("massDecayPatternStringProperty")
-      .replace("{{before}}", round(total(before)))
-      .replace("{{after}}", round(total(after)));
+    return StringUtils.fillIn(get("massDecayPatternStringProperty"), {
+      before: round(total(before)),
+      after: round(total(after)),
+    });
   }
   return judgement.massBalance >= 0
-    ? get("massCollisionFreeStringProperty").replace("{{value}}", round(judgement.massBalance))
-    : get("massCollisionPatternStringProperty").replace("{{value}}", round(-judgement.massBalance));
+    ? StringUtils.fillIn(get("massCollisionFreeStringProperty"), { value: round(judgement.massBalance) })
+    : StringUtils.fillIn(get("massCollisionPatternStringProperty"), { value: round(-judgement.massBalance) });
 }

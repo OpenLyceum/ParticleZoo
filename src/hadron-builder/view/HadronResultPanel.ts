@@ -7,6 +7,7 @@ import { HADRON_RESULT_PANEL_SETTINGS } from "../../ParticleZooConstants.js";
  */
 
 import { Multilink, type TReadOnlyProperty } from "scenerystack/axon";
+import { StringUtils } from "scenerystack/phetcommon";
 import { HBox, type Node, RichText, Text, VBox } from "scenerystack/scenery";
 import { formatScientific } from "../../common/model/formatting.js";
 import type { Particle } from "../../common/model/particleCatalog.js";
@@ -20,7 +21,7 @@ import type { HadronBuilderModel } from "../model/HadronBuilderModel.js";
 /** Localised description lines for one particle. */
 export function describeParticle(particle: Particle): { name: string; family: string; mass: string; lifetime: string } {
   const sm = StringManager.getInstance();
-  const names: Readonly<Record<string, TReadOnlyProperty<string>>> = sm.getParticleNames();
+  const names: Readonly<Record<string, TReadOnlyProperty<string>>> = sm.getParticleStrings();
   const common = sm.getCommonStrings();
   const name = names[`${particle.nameKey}StringProperty`]?.value ?? particle.nameKey;
   const family =
@@ -33,14 +34,13 @@ export function describeParticle(particle: Particle): { name: string; family: st
         : particle.family === "lepton"
           ? common.leptonStringProperty.value
           : common.bosonStringProperty.value;
-  const mass = common.massPatternStringProperty.value.replace(
-    "{{value}}",
-    `${Number(particle.mass.toPrecision(HADRON_RESULT_PANEL_SETTINGS.MASS_SIGNIFICANT_FIGURES))}`,
-  );
+  const mass = StringUtils.fillIn(common.massPatternStringProperty, {
+    value: `${Number(particle.mass.toPrecision(HADRON_RESULT_PANEL_SETTINGS.MASS_SIGNIFICANT_FIGURES))}`,
+  });
   const lifetime =
     particle.lifetime === null
       ? common.stableStringProperty.value
-      : common.lifetimePatternStringProperty.value.replace("{{value}}", formatScientific(particle.lifetime));
+      : StringUtils.fillIn(common.lifetimePatternStringProperty, { value: formatScientific(particle.lifetime) });
   return { name, family, mass, lifetime };
 }
 
