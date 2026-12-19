@@ -11,6 +11,7 @@ import { VERTEX_DIAGRAM_NODE_SETTINGS } from "../../ParticleZooConstants.js";
 import { Multilink, PatternStringProperty, StringProperty } from "scenerystack/axon";
 import { roundSymmetric, Vector2 } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
+import { StringUtils } from "scenerystack/phetcommon";
 import { Circle, Line, Node, Path, Rectangle, RichText, Text, VBox } from "scenerystack/scenery";
 import { RectangularPushButton } from "scenerystack/sun";
 import { FLAT_PANEL_PUSH_BUTTON_OPTIONS, LIGHT_SURFACE_TEXT_FILL } from "../../common/ParticleZooButtonOptions.js";
@@ -322,16 +323,19 @@ export class VertexDiagramNode extends Node {
       };
       status.children = checks.map(
         (check, i) =>
-          new Text(`${strings.vertexPatternStringProperty.value.replace("{{n}}", `${i + 1}`)}: ${problemText(check)}`, {
-            font: "13px sans-serif",
-            fill:
-              check === null
-                ? ParticleZooColors.textColorProperty
-                : check.balanced
-                  ? ParticleZooColors.goodProperty
-                  : ParticleZooColors.badProperty,
-            maxWidth: width - VERTEX_DIAGRAM_NODE_SETTINGS.BUILD_MAX_WIDTH_OFFSET,
-          }),
+          new Text(
+            `${StringUtils.fillIn(strings.vertexPatternStringProperty, { n: `${i + 1}` })}: ${problemText(check)}`,
+            {
+              font: "13px sans-serif",
+              fill:
+                check === null
+                  ? ParticleZooColors.textColorProperty
+                  : check.balanced
+                    ? ParticleZooColors.goodProperty
+                    : ParticleZooColors.badProperty,
+              maxWidth: width - VERTEX_DIAGRAM_NODE_SETTINGS.BUILD_MAX_WIDTH_OFFSET,
+            },
+          ),
       );
       status.left = REACTION_COURT.DIAGRAM_TITLE_LEFT;
       status.bottom = height - REACTION_COURT.DIAGRAM_STATUS_BOTTOM_INSET;

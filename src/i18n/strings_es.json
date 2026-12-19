@@ -6,95 +6,6 @@
     "confinement": "Confinamiento",
     "reactionCourt": "Pista de reacciones"
   },
-  "a11y": {
-    "hadronBuilder": {
-      "screenSummary": {
-        "playArea": "El área de juego tiene una paleta de quarks y antiquarks y una bolsa que admite hasta tres. Los indicadores muestran la carga, el número bariónico, la extrañeza, el espín y el color de la bolsa, y nombran el hadrón que se forma.",
-        "controlArea": "Los botones vacían la bolsa y eligen el espín. Restablecer todo vuelve a empezar.",
-        "interactionHint": "Ponga un quark arriba y un antiquark extraño en la bolsa para construir un kaon."
-      },
-      "currentDetailsPattern": "La bolsa contiene {{contents}}. {{result}}",
-      "emptyBag": "nada",
-      "controls": {
-        "addQuarkPattern": "Añadir el quark {{quark}} a la bolsa",
-        "spin": "Espín total",
-        "clear": "Vaciar la bolsa"
-      },
-      "keyboardHelp": {
-        "addQuarkHelp": "Añadir el quark o antiquark enfocado a la bolsa",
-        "paletteTitle": "Paleta de quarks"
-      },
-      "responses": {
-        "bagUpdatedPattern": "Bolsa actualizada: {{contents}}. {{result}}"
-      }
-    },
-    "eightfoldWay": {
-      "screenSummary": {
-        "playArea": "El área de juego muestra el decuplete de bariones de espín 3/2 como un triángulo, la extrañeza en el lado y la carga en las diagonales, como en 1962, con la esquina inferior vacía. Un pequeño gráfico traza la masa según la extrañeza.",
-        "controlArea": "El panel de predicción fija el contenido de quarks, la carga y la masa de la partícula que falta, y luego comprueba o revela la respuesta. Un selector muestra el octete en su lugar.",
-        "interactionHint": "Lea los saltos de masa entre filas y prediga la partícula de extrañeza −3."
-      },
-      "currentDetailsPattern": "Predicción: quarks {{quarks}}, carga {{charge}}, masa {{mass}} MeV.",
-      "revealedDetails": "Se ha revelado la omega menos.",
-      "controls": {
-        "multiplet": "Multiplete",
-        "charge": "Carga predicha",
-        "mass": "Masa predicha",
-        "check": "Comprobar la predicción",
-        "reveal": "Revelar la partícula que falta"
-      },
-      "responses": {
-        "predictionAllCorrect": "La predicción coincide con la omega menos en contenido de quarks, carga y masa.",
-        "predictionNeedsAdjustment": "Predicción comprobada; ajuste el contenido de quarks, la carga o la masa que no coincida.",
-        "omegaRevealed": "Omega menos revelada: tres quarks extraños, carga menos uno, masa 1672 MeV."
-      }
-    },
-    "confinement": {
-      "screenSummary": {
-        "playArea": "El área de juego muestra un quark y un antiquark unidos por un tubo de flujo de color, una barra de energía del campo y una gráfica de la energía potencial según la separación.",
-        "controlArea": "Elija el mesón inicial, añada el término coulombiano y fije la separación con el deslizador o arrastrando el antiquark. Empezar de nuevo vuelve a unir el par.",
-        "interactionHint": "Aleje el antiquark y observe cómo se llena la barra de energía hasta que la cuerda se rompe."
-      },
-      "currentDetailsBoundPattern": "El par está separado {{r}} femtómetros; el campo almacena {{energy}} MeV.",
-      "controls": {
-        "preset": "Mesón inicial",
-        "presetPiPlus": "pi más",
-        "presetKPlus": "K más",
-        "presetJpsi": "J psi",
-        "separation": "Separación de los quarks",
-        "rejoin": "Volver a unir el par"
-      },
-      "responses": {
-        "pairRejoined": "Par quark-antiquark reunido dentro del tubo de flujo de color."
-      }
-    },
-    "reactionCourt": {
-      "screenSummary": {
-        "playArea": "El área de juego muestra la reacción propuesta, una paleta de partículas, un balance de conservación y el veredicto del tribunal. Para algunas reacciones se puede completar un diagrama de Feynman a nivel de quarks.",
-        "controlArea": "Elija si las partículas van antes o después de la flecha, tome casos clásicos del menú y borre la reacción. Active una partícula de la reacción para quitarla.",
-        "interactionHint": "Pruebe la desintegración beta del neutrón y luego cambie el antineutrino por un neutrino."
-      },
-      "currentDetailsPattern": "Reacción: {{reaction}}. {{verdict}}",
-      "emptyReaction": "vacía",
-      "controls": {
-        "side": "Añadir partículas a",
-        "presets": "Casos clásicos",
-        "clear": "Borrar la reacción",
-        "addPattern": "Añadir {{particle}}",
-        "removePattern": "Quitar {{particle}}",
-        "diagram": "Mostrar u ocultar el diagrama de quarks",
-        "bosonPattern": "Bosón intercambiado: {{value}}. Active para cambiar.",
-        "slotPattern": "Línea que falta: {{value}}. Active para cambiar."
-      },
-      "responses": {
-        "verdictUpdatedPattern": "Reacción actualizada: {{reaction}}. {{verdict}}"
-      }
-    }
-  },
-  "preferences": {
-    "title": "Simulación",
-    "animateColorCharge": "Animar la carga de color (intercambio de gluones)"
-  },
   "particles": {
     "electron": "electrón",
     "muon": "muon",
@@ -263,5 +174,94 @@
       "wrongNeutrino": "β, neutrino equivocado",
       "photonPair": "¿γ → e⁻ e⁺ solo?"
     }
+  },
+  "a11y": {
+    "hadronBuilder": {
+      "screenSummary": {
+        "playArea": "El área de juego tiene una paleta de quarks y antiquarks y una bolsa que admite hasta tres. Los indicadores muestran la carga, el número bariónico, la extrañeza, el espín y el color de la bolsa, y nombran el hadrón que se forma.",
+        "controlArea": "Los botones vacían la bolsa y eligen el espín. Restablecer todo vuelve a empezar.",
+        "interactionHint": "Ponga un quark arriba y un antiquark extraño en la bolsa para construir un kaon."
+      },
+      "currentDetailsPattern": "La bolsa contiene {{contents}}. {{result}}",
+      "emptyBag": "nada",
+      "controls": {
+        "addQuarkPattern": "Añadir el quark {{quark}} a la bolsa",
+        "spin": "Espín total",
+        "clear": "Vaciar la bolsa"
+      },
+      "keyboardHelp": {
+        "addQuarkHelp": "Añadir el quark o antiquark enfocado a la bolsa",
+        "paletteTitle": "Paleta de quarks"
+      },
+      "responses": {
+        "bagUpdatedPattern": "Bolsa actualizada: {{contents}}. {{result}}"
+      }
+    },
+    "eightfoldWay": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra el decuplete de bariones de espín 3/2 como un triángulo, la extrañeza en el lado y la carga en las diagonales, como en 1962, con la esquina inferior vacía. Un pequeño gráfico traza la masa según la extrañeza.",
+        "controlArea": "El panel de predicción fija el contenido de quarks, la carga y la masa de la partícula que falta, y luego comprueba o revela la respuesta. Un selector muestra el octete en su lugar.",
+        "interactionHint": "Lea los saltos de masa entre filas y prediga la partícula de extrañeza −3."
+      },
+      "currentDetailsPattern": "Predicción: quarks {{quarks}}, carga {{charge}}, masa {{mass}} MeV.",
+      "revealedDetails": "Se ha revelado la omega menos.",
+      "controls": {
+        "multiplet": "Multiplete",
+        "charge": "Carga predicha",
+        "mass": "Masa predicha",
+        "check": "Comprobar la predicción",
+        "reveal": "Revelar la partícula que falta"
+      },
+      "responses": {
+        "predictionAllCorrect": "La predicción coincide con la omega menos en contenido de quarks, carga y masa.",
+        "predictionNeedsAdjustment": "Predicción comprobada; ajuste el contenido de quarks, la carga o la masa que no coincida.",
+        "omegaRevealed": "Omega menos revelada: tres quarks extraños, carga menos uno, masa 1672 MeV."
+      }
+    },
+    "confinement": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra un quark y un antiquark unidos por un tubo de flujo de color, una barra de energía del campo y una gráfica de la energía potencial según la separación.",
+        "controlArea": "Elija el mesón inicial, añada el término coulombiano y fije la separación con el deslizador o arrastrando el antiquark. Empezar de nuevo vuelve a unir el par.",
+        "interactionHint": "Aleje el antiquark y observe cómo se llena la barra de energía hasta que la cuerda se rompe."
+      },
+      "currentDetailsBoundPattern": "El par está separado {{r}} femtómetros; el campo almacena {{energy}} MeV.",
+      "controls": {
+        "preset": "Mesón inicial",
+        "presetPiPlus": "pi más",
+        "presetKPlus": "K más",
+        "presetJpsi": "J psi",
+        "separation": "Separación de los quarks",
+        "rejoin": "Volver a unir el par"
+      },
+      "responses": {
+        "pairRejoined": "Par quark-antiquark reunido dentro del tubo de flujo de color."
+      }
+    },
+    "reactionCourt": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra la reacción propuesta, una paleta de partículas, un balance de conservación y el veredicto del tribunal. Para algunas reacciones se puede completar un diagrama de Feynman a nivel de quarks.",
+        "controlArea": "Elija si las partículas van antes o después de la flecha, tome casos clásicos del menú y borre la reacción. Active una partícula de la reacción para quitarla.",
+        "interactionHint": "Pruebe la desintegración beta del neutrón y luego cambie el antineutrino por un neutrino."
+      },
+      "currentDetailsPattern": "Reacción: {{reaction}}. {{verdict}}",
+      "emptyReaction": "vacía",
+      "controls": {
+        "side": "Añadir partículas a",
+        "presets": "Casos clásicos",
+        "clear": "Borrar la reacción",
+        "addPattern": "Añadir {{particle}}",
+        "removePattern": "Quitar {{particle}}",
+        "diagram": "Mostrar u ocultar el diagrama de quarks",
+        "bosonPattern": "Bosón intercambiado: {{value}}. Active para cambiar.",
+        "slotPattern": "Línea que falta: {{value}}. Active para cambiar."
+      },
+      "responses": {
+        "verdictUpdatedPattern": "Reacción actualizada: {{reaction}}. {{verdict}}"
+      }
+    }
+  },
+  "preferences": {
+    "title": "Simulación",
+    "animateColorCharge": "Animar la carga de color (intercambio de gluones)"
   }
 }

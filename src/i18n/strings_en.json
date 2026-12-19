@@ -6,95 +6,6 @@
     "confinement": "Confinement",
     "reactionCourt": "Reaction Court"
   },
-  "a11y": {
-    "hadronBuilder": {
-      "screenSummary": {
-        "playArea": "The play area has a palette of quarks and antiquarks and a bag that holds up to three of them. Readouts show the bag's charge, baryon number, strangeness, spin and colour, and name the hadron it makes.",
-        "controlArea": "Buttons empty the bag and choose the spin. Reset All starts over.",
-        "interactionHint": "Put an up quark and an anti-strange quark in the bag to build a kaon."
-      },
-      "currentDetailsPattern": "The bag holds {{contents}}. {{result}}",
-      "emptyBag": "nothing",
-      "controls": {
-        "addQuarkPattern": "Add {{quark}} quark to the bag",
-        "spin": "Total spin",
-        "clear": "Empty the bag"
-      },
-      "keyboardHelp": {
-        "addQuarkHelp": "Add the focused quark or antiquark to the bag",
-        "paletteTitle": "Quark palette"
-      },
-      "responses": {
-        "bagUpdatedPattern": "Bag updated: {{contents}}. {{result}}"
-      }
-    },
-    "eightfoldWay": {
-      "screenSummary": {
-        "playArea": "The play area shows the spin-3/2 baryon decuplet as a triangle, strangeness down the side and charge along the diagonals, as it stood in 1962 with the bottom corner empty. A small chart plots mass against strangeness.",
-        "controlArea": "The prediction panel sets the missing particle's quark content, charge and mass, then checks or reveals the answer. A switch shows the octet instead.",
-        "interactionHint": "Read the mass steps between rows, then predict the particle at strangeness −3."
-      },
-      "currentDetailsPattern": "Prediction: quarks {{quarks}}, charge {{charge}}, mass {{mass}} MeV.",
-      "revealedDetails": "The omega-minus has been revealed.",
-      "controls": {
-        "multiplet": "Multiplet",
-        "charge": "Predicted charge",
-        "mass": "Predicted mass",
-        "check": "Check the prediction",
-        "reveal": "Reveal the missing particle"
-      },
-      "responses": {
-        "predictionAllCorrect": "Prediction matches the omega-minus on quark content, charge, and mass.",
-        "predictionNeedsAdjustment": "Prediction checked; adjust any mismatched quark content, charge, or mass.",
-        "omegaRevealed": "Omega-minus revealed: three strange quarks, charge minus one, mass 1672 MeV."
-      }
-    },
-    "confinement": {
-      "screenSummary": {
-        "playArea": "The play area shows a quark and an antiquark joined by a colour flux tube, an energy bar for the field, and a graph of the potential energy against separation.",
-        "controlArea": "Choose the starting meson, add the Coulomb term, and set the separation with the slider or by dragging the antiquark. Start Again rejoins the pair.",
-        "interactionHint": "Pull the antiquark away and watch the energy bar fill until the string snaps."
-      },
-      "currentDetailsBoundPattern": "The pair is {{r}} femtometres apart; the field stores {{energy}} MeV.",
-      "controls": {
-        "preset": "Starting meson",
-        "presetPiPlus": "pi plus",
-        "presetKPlus": "K plus",
-        "presetJpsi": "J psi",
-        "separation": "Quark separation",
-        "rejoin": "Rejoin the pair"
-      },
-      "responses": {
-        "pairRejoined": "Quark-antiquark pair rejoined inside the colour flux tube."
-      }
-    },
-    "reactionCourt": {
-      "screenSummary": {
-        "playArea": "The play area shows the proposed reaction, a palette of particles, a conservation ledger and the court's verdict. For some reactions a quark-level Feynman diagram can be completed.",
-        "controlArea": "Choose whether particles go before or after the arrow, pick classic cases from the menu, and clear the reaction. Activate a particle in the reaction to remove it.",
-        "interactionHint": "Try the neutron's beta decay, then swap the antineutrino for a neutrino."
-      },
-      "currentDetailsPattern": "Reaction: {{reaction}}. {{verdict}}",
-      "emptyReaction": "empty",
-      "controls": {
-        "side": "Add particles to",
-        "presets": "Classic cases",
-        "clear": "Clear the reaction",
-        "addPattern": "Add {{particle}}",
-        "removePattern": "Remove {{particle}}",
-        "diagram": "Show or hide the quark diagram",
-        "bosonPattern": "Exchanged boson: {{value}}. Activate to change.",
-        "slotPattern": "Missing line: {{value}}. Activate to change."
-      },
-      "responses": {
-        "verdictUpdatedPattern": "Reaction updated: {{reaction}}. {{verdict}}"
-      }
-    }
-  },
-  "preferences": {
-    "title": "Simulation",
-    "animateColorCharge": "Animate colour charge (gluon exchange)"
-  },
   "particles": {
     "electron": "electron",
     "muon": "muon",
@@ -263,5 +174,94 @@
       "wrongNeutrino": "β decay, wrong neutrino",
       "photonPair": "γ → e⁻ e⁺ alone?"
     }
+  },
+  "a11y": {
+    "hadronBuilder": {
+      "screenSummary": {
+        "playArea": "The play area has a palette of quarks and antiquarks and a bag that holds up to three of them. Readouts show the bag's charge, baryon number, strangeness, spin and colour, and name the hadron it makes.",
+        "controlArea": "Buttons empty the bag and choose the spin. Reset All starts over.",
+        "interactionHint": "Put an up quark and an anti-strange quark in the bag to build a kaon."
+      },
+      "currentDetailsPattern": "The bag holds {{contents}}. {{result}}",
+      "emptyBag": "nothing",
+      "controls": {
+        "addQuarkPattern": "Add {{quark}} quark to the bag",
+        "spin": "Total spin",
+        "clear": "Empty the bag"
+      },
+      "keyboardHelp": {
+        "addQuarkHelp": "Add the focused quark or antiquark to the bag",
+        "paletteTitle": "Quark palette"
+      },
+      "responses": {
+        "bagUpdatedPattern": "Bag updated: {{contents}}. {{result}}"
+      }
+    },
+    "eightfoldWay": {
+      "screenSummary": {
+        "playArea": "The play area shows the spin-3/2 baryon decuplet as a triangle, strangeness down the side and charge along the diagonals, as it stood in 1962 with the bottom corner empty. A small chart plots mass against strangeness.",
+        "controlArea": "The prediction panel sets the missing particle's quark content, charge and mass, then checks or reveals the answer. A switch shows the octet instead.",
+        "interactionHint": "Read the mass steps between rows, then predict the particle at strangeness −3."
+      },
+      "currentDetailsPattern": "Prediction: quarks {{quarks}}, charge {{charge}}, mass {{mass}} MeV.",
+      "revealedDetails": "The omega-minus has been revealed.",
+      "controls": {
+        "multiplet": "Multiplet",
+        "charge": "Predicted charge",
+        "mass": "Predicted mass",
+        "check": "Check the prediction",
+        "reveal": "Reveal the missing particle"
+      },
+      "responses": {
+        "predictionAllCorrect": "Prediction matches the omega-minus on quark content, charge, and mass.",
+        "predictionNeedsAdjustment": "Prediction checked; adjust any mismatched quark content, charge, or mass.",
+        "omegaRevealed": "Omega-minus revealed: three strange quarks, charge minus one, mass 1672 MeV."
+      }
+    },
+    "confinement": {
+      "screenSummary": {
+        "playArea": "The play area shows a quark and an antiquark joined by a colour flux tube, an energy bar for the field, and a graph of the potential energy against separation.",
+        "controlArea": "Choose the starting meson, add the Coulomb term, and set the separation with the slider or by dragging the antiquark. Start Again rejoins the pair.",
+        "interactionHint": "Pull the antiquark away and watch the energy bar fill until the string snaps."
+      },
+      "currentDetailsBoundPattern": "The pair is {{r}} femtometres apart; the field stores {{energy}} MeV.",
+      "controls": {
+        "preset": "Starting meson",
+        "presetPiPlus": "pi plus",
+        "presetKPlus": "K plus",
+        "presetJpsi": "J psi",
+        "separation": "Quark separation",
+        "rejoin": "Rejoin the pair"
+      },
+      "responses": {
+        "pairRejoined": "Quark-antiquark pair rejoined inside the colour flux tube."
+      }
+    },
+    "reactionCourt": {
+      "screenSummary": {
+        "playArea": "The play area shows the proposed reaction, a palette of particles, a conservation ledger and the court's verdict. For some reactions a quark-level Feynman diagram can be completed.",
+        "controlArea": "Choose whether particles go before or after the arrow, pick classic cases from the menu, and clear the reaction. Activate a particle in the reaction to remove it.",
+        "interactionHint": "Try the neutron's beta decay, then swap the antineutrino for a neutrino."
+      },
+      "currentDetailsPattern": "Reaction: {{reaction}}. {{verdict}}",
+      "emptyReaction": "empty",
+      "controls": {
+        "side": "Add particles to",
+        "presets": "Classic cases",
+        "clear": "Clear the reaction",
+        "addPattern": "Add {{particle}}",
+        "removePattern": "Remove {{particle}}",
+        "diagram": "Show or hide the quark diagram",
+        "bosonPattern": "Exchanged boson: {{value}}. Activate to change.",
+        "slotPattern": "Missing line: {{value}}. Activate to change."
+      },
+      "responses": {
+        "verdictUpdatedPattern": "Reaction updated: {{reaction}}. {{verdict}}"
+      }
+    }
+  },
+  "preferences": {
+    "title": "Simulation",
+    "animateColorCharge": "Animate colour charge (gluon exchange)"
   }
 }
