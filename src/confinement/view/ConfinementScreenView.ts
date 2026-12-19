@@ -9,6 +9,7 @@ import { CONFINEMENT_SCREEN_VIEW_SETTINGS } from "../../ParticleZooConstants.js"
 import { DerivedProperty, PatternStringProperty } from "scenerystack/axon";
 import { Dimension2, roundSymmetric, toFixed } from "scenerystack/dot";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
+import { StringUtils } from "scenerystack/phetcommon";
 import { HBox, Node, RichText, Text, VBox } from "scenerystack/scenery";
 import { ResetAllButton } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
@@ -171,14 +172,12 @@ export class ConfinementScreenView extends ScreenView {
         const fragmentLabel = (f: (typeof fragments)[0]) =>
           `${f.meson?.symbol ?? strings.unknownMesonStringProperty.value} (${f.quarks.map(quarkSymbol).join(" ")})`;
         const popped = fragments[1].quarks[0];
-        report.string = strings.brokenPatternStringProperty.value
-          .replace(
-            "{{r}}",
-            toFixed(model.separationProperty.value, CONFINEMENT_SCREEN_VIEW_SETTINGS.REPORT_DECIMAL_PLACES),
-          )
-          .replace("{{pair}}", `${popped.flavor} ${popped.flavor}̄`)
-          .replace("{{left}}", fragmentLabel(fragments[0]))
-          .replace("{{right}}", fragmentLabel(fragments[1]));
+        report.string = StringUtils.fillIn(strings.brokenPatternStringProperty, {
+          r: toFixed(model.separationProperty.value, CONFINEMENT_SCREEN_VIEW_SETTINGS.REPORT_DECIMAL_PLACES),
+          pair: `${popped.flavor} ${popped.flavor}̄`,
+          left: fragmentLabel(fragments[0]),
+          right: fragmentLabel(fragments[1]),
+        });
       }
       reportBox.left = plot.right + CONFINEMENT.REPORT_GAP;
       reportBox.top = plot.top + CONFINEMENT.REPORT_TOP_INSET;

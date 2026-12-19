@@ -7,6 +7,7 @@
 
 import { DerivedProperty, PatternStringProperty } from "scenerystack/axon";
 import { roundSymmetric, toFixed } from "scenerystack/dot";
+import { StringUtils } from "scenerystack/phetcommon";
 import { ScreenSummaryContent } from "scenerystack/sim";
 import { Utterance } from "scenerystack/utterance-queue";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -29,17 +30,15 @@ export class ConfinementScreenSummaryContent extends ScreenSummaryContent {
       [bound, model.phaseProperty, model.fragmentsProperty, strings.brokenPatternStringProperty],
       (boundText, phase, fragments, pattern) =>
         phase === "broken" && fragments
-          ? pattern
-              .replace(
-                "{{r}}",
-                toFixed(
-                  model.separationProperty.value,
-                  CONFINEMENT_SCREEN_SUMMARY_CONTENT_SETTINGS.DETAILS_DECIMAL_PLACES,
-                ),
-              )
-              .replace("{{pair}}", fragments[1].quarks[0].flavor)
-              .replace("{{left}}", fragments[0].meson?.symbol ?? "?")
-              .replace("{{right}}", fragments[1].meson?.symbol ?? "?")
+          ? StringUtils.fillIn(pattern, {
+              r: toFixed(
+                model.separationProperty.value,
+                CONFINEMENT_SCREEN_SUMMARY_CONTENT_SETTINGS.DETAILS_DECIMAL_PLACES,
+              ),
+              pair: fragments[1].quarks[0].flavor,
+              left: fragments[0].meson?.symbol ?? "?",
+              right: fragments[1].meson?.symbol ?? "?",
+            })
           : boundText,
     );
     super({
