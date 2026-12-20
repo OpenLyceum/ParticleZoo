@@ -1,32 +1,26 @@
-# Particle Zoo — implementation notes
+# Particle Zoo — Implementation Notes
 
-Architecture and decisions; the physics is in [model.md](model.md).
+See [the model](model.md) for the particle data and the limits of a verdict.
 
-## Layout
+## Architecture
 
-```
-src/
-  ParticleZoo{Colors,Constants,Namespace}.ts
-  common/ParticleZoo{ButtonOptions,ControlOptions,Panel,ScreenIcons}.ts
-  common/model/quarks.ts, particleCatalog.ts, formatting.ts
-  common/view/QuarkNode.ts, richSymbol.ts
-  preferences/ParticleZooPreferencesModel.ts, ParticleZooPreferencesNode.ts, particleZooQueryParameters.ts
-  hadron-builder/   model/HadronBuilderModel.ts; view/BagNode, QuarkPaletteNode, HadronReadoutPanel,
-                    HadronResultPanel, HadronBuilderKeyboardHelpContent, HadronBuilderScreenSummaryContent
-  eightfold-way/    model/EightfoldWayModel.ts; view/MultipletDiagramNode, MassLadderNode, PredictionPanel
-  confinement/      model/ConfinementModel.ts; view/FluxTubeNode, EnergyBarNode, PotentialPlotNode
-  reaction-court/   model/reactionRules.ts, vertexDiagrams.ts, ReactionCourtModel.ts;
-                    view/ParticlePaletteNode, ReactionEquationNode, LedgerPanel, VerdictPanel,
-                    VertexDiagramNode, courtStrings.ts
-```
+The four screen models share the definitions in `src/common/model/quarks.ts` and
+`src/common/model/particleCatalog.ts`. Hadron Builder derives candidate particles from the bag
+and twice the spin. Eightfold Way keeps the student's three answers independent so a charge can
+disagree with the selected quarks. Confinement owns the separation and fragments. Reaction Court
+derives both the ledger and a possible diagram from the same two arrays of particles.
 
-## Decisions
+## Key design decisions
 
-- **Centralized constants.** `src/ParticleZooConstants.ts` holds all named physics parameters,
-  layout/chrome metrics, fonts, and per-view settings (`HADRON_BUILDER`, `EIGHTFOLD`, `CONFINEMENT`,
-  `REACTION_COURT`, `CONFINEMENT_NUMERICS`, and `*_SETTINGS` blocks).
+- **Keep quantum numbers integral.** Use thirds for quark charges and baryon numbers and twice
+  the spin for matches. Compare sorted content keys so permutations agree. Keep multiple matches
+  for mixed neutral mesons and for Λ⁰ and Σ⁰.
+- **Distinguish aliases from IDs.** The catalog accepts `pi-` for `anti-pi+`. Diagram lookup
+  normalizes template aliases separately in `vertexDiagrams.ts` before sorting each side.
+  Update both mappings if a new preset introduces an alias.
+
 - **Explicit preferences plumbing.** `src/main.ts` constructs one `ParticleZooPreferencesModel`
-  (seeded from `particleZooQueryParameters`, exposing `animateColorChargeProperty`) and passes it
+  (seeded from `particleZooQueryParameters`, exposing `animateColorChargeProperty`, initially on unless `?animateColorCharge=false`) and passes it
   explicitly to `HadronBuilderScreen` → `HadronBuilderScreenView` → `BagNode`, as well as to
   `ParticleZooPreferencesNode`.
 - **Read-only model state.** `HadronBuilderModel.bagProperty` and `ConfinementModel.phaseProperty` /
@@ -37,13 +31,6 @@ src/
   (ν_μ, Λ_c⁺) and `richSymbol()` turns it into RichText `<sub>`. Antiquark letters in `QuarkNode` get
   a drawn bar, not a combining overline, so they render in every font. `courtStrings.ts` and views
   use typed string lookups rather than unchecked key indexing.
-- **Drag, click, and keyboard paths.** Quark tiles in `QuarkPaletteNode` are focusable buttons
-  (`tagName: "button"`): pointer drag into the bag (or a click with < 6 px of travel) adds a quark,
-  and Enter/Space fires the button's `click` listener. `HadronBuilderKeyboardHelpContent` documents
-  this Space/Enter palette activation in its own section. Bag constituents remove on click/activation.
-  In `FluxTubeNode`, `antiquarkHandle` attaches both a pointer `DragListener` and a
-  `KeyboardDragListener` (left/right arrows, Shift for fine steps) alongside the separation slider;
-  snapping while focused moves focus via `focusAfterBreak`.
 - **Confinement slider.** The separation Property's range is narrowed to the breaking point, and the
   slider uses `enabledRangeProperty`; reaching the end snaps the string. This avoids writing back to
   the slider's Property from inside its own listener (an assertion-mode re-entry error).
@@ -51,21 +38,28 @@ src/
   during a drag, so pointer and keyboard drags are not interrupted.
 - **Reaction Court menu.** The preset combo box and the reaction update each other; a flag breaks the
   loop. Vertex-diagram blanks are rebuilt on each change and restore focus to the same blank.
-- **Disposal on rebuilds.** Rebuilt children go through `disposeSubtree()` so nested push-button
-  chrome, labels, and color/a11y links are torn down cleanly — covering `VertexDiagramNode`
-  blanks/labels/status, `ReactionEquationNode` tokens (each disposing its owned accessible-name
-  `PatternStringProperty`), `BagNode` constituents/labels, `FluxTubeNode` fragment labels,
-  `PotentialPlotNode`, `MassLadderNode`, `MultipletDiagramNode`, `PredictionPanel`,
-  `HadronResultPanel`, and `LedgerPanel`.
 
-## Testing and runtime
+## Accessibility
 
-- **Runtime.** Node >= 26 (`engines` / `devEngines`), TypeScript 7, Biome, dependency-cruiser
-  (`npm run check:architecture`), and knip (`npm run check:unused`).
-- **Unit & leak tests (`npm test`).** Vitest (`happy-dom`, `--expose-gc`) covers physics, models,
-  and `tests/memory-leak.test.ts` (disposal checks plus `expectNoListenerGrowth` assertions for
-  `VertexDiagramNode` and `BagNode` rebuilds).
-- **Browser, fuzz, and soak.** Playwright runs `tests/browser/confinement-keyboard.spec.ts`
-  (`npm run test:browser`), pointer/keyboard fuzz (`tests/fuzz/fuzz.spec.ts` via
-  `npm run test:fuzz[:quick|:long]`), and headless + browser memory soaks
-  (`tests/soak/headless.soak.ts` and `tests/soak/browser.spec.ts` via `npm run test:soak`).
+Quark tiles accept a drop in the bag or a click with less than 6 px of travel. Enter and Space
+activate the same tile. Bag buttons remove individual constituents. In `FluxTubeNode` the
+antiquark handle supports left/right keyboard dragging, with Shift for finer control. When
+the tube snaps during keyboard use, defer focus transfer to Rejoin until the control is
+available. Rejoining returns focus to the handle.
+
+## Testing
+
+- `tests/common/catalog.test.ts` checks each component against the particle's quantum numbers
+  and checks conjugation. Builder tests distinguish ambiguous uds from a disallowed uuu spin.
+- Eightfold Way tests cover the prediction and grading. Confinement tests substitute the
+  breaking distance back into both potentials and check the fragment identities.
+- `tests/reaction-court/reactionRules.test.ts` exercises verdicts separately from the vertex
+  and preset checks in `tests/reaction-court/vertexDiagrams.test.ts`.
+- `tests/browser/confinement-keyboard.spec.ts` follows focus through break and rejoin.
+  `tests/memory-leak.test.ts` checks for listener growth when `VertexDiagramNode` blanks
+  and `BagNode` accessible names are rebuilt.
+
+## Known gaps
+
+`ConfinementModel.originalMesonProperty` uses the same spin-zero lookup as the fragments.
+For the J/ψ preset this returns η_c. The preset's c c̄ content still drives the string correctly.
