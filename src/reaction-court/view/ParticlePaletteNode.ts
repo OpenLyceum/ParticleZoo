@@ -2,7 +2,8 @@
  * ParticlePaletteNode.ts
  *
  * Grid of particle buttons. Each adds its particle to the active side of the
- * reaction (before or after the arrow).
+ * reaction (before or after the arrow), and all are disabled while that side
+ * is full.
  */
 
 import { PatternStringProperty } from "scenerystack/axon";
@@ -12,6 +13,7 @@ import { particleById } from "../../common/model/particleCatalog.js";
 import { FLAT_PANEL_PUSH_BUTTON_OPTIONS, LIGHT_SURFACE_TEXT_FILL } from "../../common/ParticleZooButtonOptions.js";
 import { ParticleZooPanel } from "../../common/ParticleZooPanel.js";
 import { richSymbol } from "../../common/view/richSymbol.js";
+import { spokenParticleProperty } from "../../common/view/spokenNames.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import { FONTS, REACTION_COURT } from "../../ParticleZooConstants.js";
 import { PALETTE_IDS, type ReactionCourtModel } from "../model/ReactionCourtModel.js";
@@ -35,8 +37,9 @@ export class ParticlePaletteNode extends ParticleZooPanel {
           maxWidth: cell - REACTION_COURT.PALETTE_SYMBOL_INSET,
         }),
         listener: () => model.add(id),
+        enabledProperty: model.canAddProperty,
         accessibleName: new PatternStringProperty(a11y.controls.addPatternStringProperty, {
-          particle: particle.symbol,
+          particle: spokenParticleProperty(particle),
         }),
       });
     });

@@ -1,5 +1,13 @@
 import { expect, test } from "@playwright/test";
 
+test("breaking the string with the slider moves focus to Rejoin", async ({ page }) => {
+  await page.goto("/?ea&screens=3");
+  const separation = page.getByRole("slider", { name: "Quark separation", exact: true });
+  await separation.focus();
+  await page.keyboard.press("End");
+  await expect(page.getByRole("button", { name: "Rejoin the pair", exact: true })).toBeFocused();
+});
+
 test("keyboard dragging the antiquark transfers focus when the tube breaks and rejoins", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));

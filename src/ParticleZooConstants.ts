@@ -146,9 +146,12 @@ export const EIGHTFOLD = {
   COLUMN_WIDTH: 92,
   /** Member-circle radius (px). */
   MEMBER_RADIUS: 34,
+  /** Members that share a point (Σ⁰ and Λ⁰) are drawn smaller, side by side (px). */
+  SHARED_MEMBER_RADIUS: 26,
+  SHARED_MEMBER_SPACING: 56,
   /** Mass-ladder plot mass window (MeV/c²). */
   LADDER_MIN_MASS: 1150,
-  LADDER_MAX_MASS: 1800,
+  LADDER_MAX_MASS: 1900,
   /** Predicted / revealed mass markers on the ladder (px). */
   LADDER_MARKER_RADIUS: 6,
   /** Multiplet / year-note / right-column layout (px). */
@@ -253,6 +256,15 @@ export const REACTION_COURT = {
   /** Max particles before / after the arrow (dimensionless). */
   MAX_BEFORE: 2,
   MAX_AFTER: 4,
+  /**
+   * Lifetime scale each force implies (s), as quoted in the verdict. The strong
+   * range is open below and the weak range above.
+   */
+  EXPECTED_LIFETIME: {
+    strong: new Range(0, 1e-22),
+    electromagnetic: new Range(1e-20, 1e-16),
+    weak: new Range(1e-13, Number.POSITIVE_INFINITY),
+  },
   /** Right-column panel width (px). */
   RIGHT_WIDTH: 360,
   /** Palette grid (px). */
@@ -284,7 +296,7 @@ export const REACTION_COURT = {
   DIAGRAM_BOX_LEFT: 70,
   DIAGRAM_BOX_RIGHT_INSET: 40,
   DIAGRAM_BOX_TOP: 80,
-  DIAGRAM_BOX_BOTTOM_INSET: 70,
+  DIAGRAM_BOX_BOTTOM_INSET: 90,
   DIAGRAM_BLANK_X_MARGIN: 6,
   DIAGRAM_BLANK_Y_MARGIN: 2,
   DIAGRAM_LINE_WIDTH: 2.5,

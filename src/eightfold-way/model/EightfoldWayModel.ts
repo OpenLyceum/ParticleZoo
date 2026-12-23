@@ -58,6 +58,35 @@ export const OCTET: readonly Member[] = ["n", "p", "Sigma-", "Sigma0", "Lambda",
   member(id),
 );
 
+export type Row = {
+  readonly strangeness: number;
+  /** Members on display: an unrevealed Ω⁻ is left out. */
+  readonly particles: readonly Particle[];
+  /** Mean mass of the members on display, MeV/c²; null for the empty place. */
+  readonly meanMass: number | null;
+  /** Mean mass above the previous row, MeV/c²; null for the first row or an empty place. */
+  readonly step: number | null;
+};
+
+/** The multiplet row by row, S = 0 first, as the diagram and mass ladder show it. */
+export function multipletRows(members: readonly Member[], revealed: boolean): readonly Row[] {
+  const rows: Row[] = [];
+  for (const strangeness of [...new Set(members.map((m) => m.particle.strangeness))].sort((a, b) => b - a)) {
+    const particles = members
+      .filter((m) => m.particle.strangeness === strangeness && (revealed || !m.missing))
+      .map((m) => m.particle);
+    const meanMass = particles.length > 0 ? particles.reduce((sum, p) => sum + p.mass, 0) / particles.length : null;
+    const previous = rows[rows.length - 1]?.meanMass ?? null;
+    rows.push({
+      strangeness,
+      particles,
+      meanMass,
+      step: meanMass !== null && previous !== null ? meanMass - previous : null,
+    });
+  }
+  return rows;
+}
+
 /** Mean mass of each strangeness row of the known decuplet, MeV/c². */
 export function rowMeanMass(strangeness: number): number {
   const row = DECUPLET.filter((m) => !m.missing && m.particle.strangeness === strangeness);

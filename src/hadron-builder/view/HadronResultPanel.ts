@@ -3,7 +3,8 @@ import { HADRON_RESULT_PANEL_SETTINGS } from "../../ParticleZooConstants.js";
  * HadronResultPanel.ts
  *
  * Names what the bag makes: the matching hadron(s) with symbol, name, mass
- * and lifetime; or why nothing matches (net colour, or no known particle).
+ * and lifetime; or why nothing matches (net colour, the Pauli principle, or no
+ * catalog entry).
  */
 
 import { Multilink, type TReadOnlyProperty } from "scenerystack/axon";
@@ -13,13 +14,14 @@ import { formatScientific } from "../../common/model/formatting.js";
 import type { Particle } from "../../common/model/particleCatalog.js";
 import { ParticleZooPanel } from "../../common/ParticleZooPanel.js";
 import { richSymbol } from "../../common/view/richSymbol.js";
+import { stringPropertiesOf } from "../../common/view/stringPropertiesOf.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import ParticleZooColors from "../../ParticleZooColors.js";
 import { FONTS } from "../../ParticleZooConstants.js";
 import type { HadronBuilderModel } from "../model/HadronBuilderModel.js";
 
 /** Localised description lines for one particle. */
-export function describeParticle(particle: Particle): { name: string; family: string; mass: string; lifetime: string } {
+function describeParticle(particle: Particle): { name: string; family: string; mass: string; lifetime: string } {
   const sm = StringManager.getInstance();
   const names: Readonly<Record<string, TReadOnlyProperty<string>>> = sm.getParticleStrings();
   const common = sm.getCommonStrings();
@@ -91,11 +93,10 @@ export class HadronResultPanel extends ParticleZooPanel {
         content.children = [note(strings.emptyStringProperty.value)];
       } else if (verdict === "netColor") {
         content.children = [note(strings.netColorStringProperty.value, ParticleZooColors.badProperty)];
-      } else if (verdict === "unknown") {
+      } else if (verdict === "unknown" || verdict === "pauli") {
         const other = model.anySpinMatchesProperty.value.length > 0;
-        content.children = [
-          note(`${strings.unknownStringProperty.value}${other ? ` ${strings.tryOtherSpinStringProperty.value}` : ""}`),
-        ];
+        const reason = verdict === "pauli" ? strings.pauliStringProperty : strings.unknownStringProperty;
+        content.children = [note(`${reason.value}${other ? ` ${strings.tryOtherSpinStringProperty.value}` : ""}`)];
       } else {
         content.children = [
           ...matches.map(card),
@@ -103,7 +104,16 @@ export class HadronResultPanel extends ParticleZooPanel {
         ];
       }
     };
-    Multilink.multilink([model.verdictProperty, model.matchesProperty, strings.emptyStringProperty], update);
+    const sm = StringManager.getInstance();
+    Multilink.multilinkAny(
+      [
+        model.verdictProperty,
+        model.matchesProperty,
+        model.anySpinMatchesProperty,
+        ...stringPropertiesOf(strings, sm.getParticleStrings(), sm.getCommonStrings()),
+      ],
+      update,
+    );
 
     super(content, {
       minWidth: width,

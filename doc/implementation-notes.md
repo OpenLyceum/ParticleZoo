@@ -31,6 +31,11 @@ derives both the ledger and a possible diagram from the same two arrays of parti
   (ν_μ, Λ_c⁺) and `richSymbol()` turns it into RichText `<sub>`. Antiquark letters in `QuarkNode` get
   a drawn bar, not a combining overline, so they render in every font. `courtStrings.ts` and views
   use typed string lookups rather than unchecked key indexing.
+- **Language switches.** String Properties update one at a time, so text assembled from several of
+  them depends on all of them (`stringPropertiesOf()`). A node that is rebuilt on such a change must
+  hold plain strings: disposing a `Text` while its own string Property is notifying it is an error.
+- **One reaction Property.** `ReactionCourtModel.reactionProperty` holds both sides, so a preset is one
+  change and a listener never pairs a new side with an old one.
 - **Confinement slider.** The separation Property's range is narrowed to the breaking point, and the
   slider uses `enabledRangeProperty`; reaching the end snaps the string. This avoids writing back to
   the slider's Property from inside its own listener (an assertion-mode re-entry error).
@@ -42,7 +47,10 @@ derives both the ledger and a possible diagram from the same two arrays of parti
 ## Accessibility
 
 Quark tiles accept a drop in the bag or a click with less than 6 px of travel. Enter and Space
-activate the same tile. Bag buttons remove individual constituents. In `FluxTubeNode` the
+activate the same tile. Bag buttons remove individual constituents, and
+focus then moves to the next one, or to Empty bag; the reaction tokens do the same. Controls and
+announcements use the spoken names in `spokenNames.ts`, never symbols with overlines.
+`MultipletRowsListNode` and `VertexDiagramNode.description` put the drawn diagrams into words. In `FluxTubeNode` the
 antiquark handle supports left/right keyboard dragging, with Shift for finer control. When
 the tube snaps during keyboard use, defer focus transfer to Rejoin until the control is
 available. Rejoining returns focus to the handle.
@@ -55,7 +63,10 @@ available. Rejoining returns focus to the handle.
   breaking distance back into both potentials and check the fragment identities.
 - `tests/reaction-court/reactionRules.test.ts` exercises verdicts separately from the vertex
   and preset checks in `tests/reaction-court/vertexDiagrams.test.ts`.
-- `tests/browser/confinement-keyboard.spec.ts` follows focus through break and rejoin.
+- `tests/i18n/languageSwitch.test.ts` compares a switched screen with one built in the new language.
+  `tests/common/announcements.test.ts` checks the text of screen-reader responses.
+- `tests/browser/confinement-keyboard.spec.ts` follows focus through break and rejoin;
+  `tests/browser/editing.spec.ts` covers clicks, cancelled drags and focus after removal.
   `tests/memory-leak.test.ts` checks for listener growth when `VertexDiagramNode` blanks
   and `BagNode` accessible names are rebuilt.
 

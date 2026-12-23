@@ -40,9 +40,34 @@ describe("HadronBuilderModel", () => {
     expect(model.verdictProperty.value).toBe("netColor");
   });
 
-  it("uuu at spin ½ is colour-neutral but unknown (Pauli), Δ⁺⁺ at 3/2", () => {
-    expect(build("uuu").verdictProperty.value).toBe("unknown");
+  it("three identical quarks at spin ½ are ruled out by the Pauli principle; uuu is the Δ⁺⁺ at 3/2", () => {
+    for (const content of ["uuu", "ddd", "sss", "UUU"]) {
+      expect(build(content).verdictProperty.value, content).toBe("pauli");
+    }
     expect(ids(build("uuu", 3))).toEqual(["Delta++"]);
+  });
+
+  it("names the common charm and beauty hadrons", () => {
+    expect(ids(build("udb"))).toEqual(["Lambda_b0"]);
+    expect(ids(build("sB"))).toEqual(["Bs0"]);
+    expect(ids(build("cB"))).toEqual(["Bc+"]);
+    expect(ids(build("usc"))).toEqual(["Xi_c+"]);
+    expect(ids(build("ssc"))).toEqual(["Omega_c0"]);
+  });
+
+  it("a combination the catalog lacks is unknown, not ruled out", () => {
+    expect(build("uuc").verdictProperty.value).toBe("unknown");
+    expect(build("ccc", 3).verdictProperty.value).toBe("unknown");
+  });
+
+  it("reset empties the bag and restores the spin and clock", () => {
+    const model = build("uuu", 3);
+    model.step(2);
+    model.reset();
+    expect(model.bagProperty.value).toEqual([]);
+    expect(model.spin2Property.value).toBe(1);
+    expect(model.timeProperty.value).toBe(0);
+    expect(model.verdictProperty.value).toBe("empty");
   });
 
   it("holds at most three constituents", () => {

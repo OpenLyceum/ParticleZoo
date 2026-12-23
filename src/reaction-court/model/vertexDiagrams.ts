@@ -112,6 +112,11 @@ export type DiagramTemplate = {
   readonly vertices: readonly [Vertex, Vertex];
   /** Options for each fermion blank; the boson blank is always BOSONS. */
   readonly slotOptions: readonly (readonly string[])[];
+  /**
+   * The fills that draw this reaction. Balanced vertices are not enough: u d̄ → W⁺
+   * balances, but it is a π⁺, not a K⁺.
+   */
+  readonly solution: { readonly bosons: readonly Boson[]; readonly slots: readonly string[] };
 };
 
 /** @internal Exported for unit tests; not part of the application API. */
@@ -145,6 +150,7 @@ export const DIAGRAMS: readonly DiagramTemplate[] = [
       ["u", "d", "s", "c"],
       ["nu_e", "anti-nu_e", "nu_mu", "anti-nu_mu"],
     ],
+    solution: { bosons: ["W-"], slots: ["u", "anti-nu_e"] },
   },
   {
     id: "lambdaDecay",
@@ -175,6 +181,7 @@ export const DIAGRAMS: readonly DiagramTemplate[] = [
       ["u", "d", "s", "c"],
       ["anti-u", "anti-d", "anti-s", "u"],
     ],
+    solution: { bosons: ["W-"], slots: ["u", "anti-u"] },
   },
   {
     id: "pionDecay",
@@ -202,6 +209,7 @@ export const DIAGRAMS: readonly DiagramTemplate[] = [
       },
     ],
     slotOptions: [["nu_e", "anti-nu_e", "nu_mu", "anti-nu_mu"]],
+    solution: { bosons: ["W+"], slots: ["nu_mu"] },
   },
   {
     id: "kaonDecay",
@@ -229,6 +237,7 @@ export const DIAGRAMS: readonly DiagramTemplate[] = [
       },
     ],
     slotOptions: [["anti-u", "anti-d", "anti-s", "s"]],
+    solution: { bosons: ["W+"], slots: ["anti-s"] },
   },
   {
     id: "electronPositron",
@@ -256,6 +265,7 @@ export const DIAGRAMS: readonly DiagramTemplate[] = [
       },
     ],
     slotOptions: [["anti-e", "anti-mu", "mu", "nu_mu"]],
+    solution: { bosons: ["gamma", "Z0"], slots: ["anti-mu"] },
   },
   {
     id: "deltaDecay",
@@ -286,6 +296,7 @@ export const DIAGRAMS: readonly DiagramTemplate[] = [
       ["u", "d", "s", "c"],
       ["anti-u", "anti-d", "anti-s", "d"],
     ],
+    solution: { bosons: ["gluon"], slots: ["u", "anti-d"] },
   },
 ];
 
@@ -358,4 +369,23 @@ export function checkVertex(vertex: Vertex, boson: Boson, choices: readonly stri
     ? UP_TYPE.has(flavors[0]) !== UP_TYPE.has(flavors[1])
     : LEPTON_PARTNER.get(flavors[0]) === flavors[1];
   return doublet ? { balanced: true, problem: null } : { balanced: false, problem: "flavor" };
+}
+
+/** Verdict on the whole diagram; null until both vertices balance. */
+export type DiagramOutcome = "correct" | "wrongLines" | "wrongBoson" | null;
+
+/** Compares a fill whose vertices both balance with the template's solution. */
+export function diagramOutcome(
+  diagram: DiagramTemplate,
+  boson: Boson | null,
+  choices: readonly (string | null)[],
+  checks: readonly (VertexCheck | null)[],
+): DiagramOutcome {
+  if (boson === null || !checks.every((check) => check?.balanced)) {
+    return null;
+  }
+  if (!diagram.solution.slots.every((id, slot) => choices[slot] === id)) {
+    return "wrongLines";
+  }
+  return diagram.solution.bosons.includes(boson) ? "correct" : "wrongBoson";
 }

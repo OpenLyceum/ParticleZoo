@@ -8,34 +8,46 @@ import { DerivedProperty, PatternStringProperty } from "scenerystack/axon";
 import { StringUtils } from "scenerystack/phetcommon";
 import { ScreenSummaryContent } from "scenerystack/sim";
 import { Utterance } from "scenerystack/utterance-queue";
-import { quarkSymbol } from "../../common/model/quarks.js";
+import { SPOKEN_NAME_DEPENDENCIES, spokenParticle, spokenQuark } from "../../common/view/spokenNames.js";
+import { stringPropertiesOf } from "../../common/view/stringPropertiesOf.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import type { HadronBuilderModel } from "../model/HadronBuilderModel.js";
-import { describeParticle } from "./HadronResultPanel.js";
 
 export class HadronBuilderScreenSummaryContent extends ScreenSummaryContent {
   public constructor(model: HadronBuilderModel) {
     const a11y = StringManager.getInstance().getHadronBuilderA11yStrings();
     const strings = StringManager.getInstance().getHadronBuilderStrings();
-    const contentsProperty = new DerivedProperty([model.bagProperty, a11y.emptyBagStringProperty], (bag, empty) =>
-      bag.length === 0 ? empty : bag.map(quarkSymbol).join(" "),
+    const contentsProperty = DerivedProperty.deriveAny(
+      [model.bagProperty, a11y.emptyBagStringProperty, ...SPOKEN_NAME_DEPENDENCIES],
+      () => {
+        const bag = model.bagProperty.value;
+        return bag.length === 0 ? a11y.emptyBagStringProperty.value : bag.map(spokenQuark).join(", ");
+      },
     );
-    const resultProperty = new DerivedProperty(
+    const resultText = (): string => {
+      const verdict = model.verdictProperty.value;
+      if (verdict === "hadron") {
+        return `${model.matchesProperty.value.map(spokenParticle).join("; ")}.`;
+      }
+      const text = {
+        empty: strings.emptyStringProperty,
+        netColor: a11y.netColorStringProperty,
+        pauli: strings.pauliStringProperty,
+        unknown: strings.unknownStringProperty,
+      }[verdict].value;
+      const tryOther = (verdict === "pauli" || verdict === "unknown") && model.anySpinMatchesProperty.value.length > 0;
+      return tryOther ? `${text} ${strings.tryOtherSpinStringProperty.value}` : text;
+    };
+    const resultProperty = DerivedProperty.deriveAny(
       [
         model.verdictProperty,
         model.matchesProperty,
-        strings.netColorStringProperty,
-        strings.unknownStringProperty,
-        strings.emptyStringProperty,
+        model.anySpinMatchesProperty,
+        a11y.netColorStringProperty,
+        ...stringPropertiesOf(strings),
+        ...SPOKEN_NAME_DEPENDENCIES,
       ],
-      (verdict, matches, netColor, unknown, empty) =>
-        verdict === "empty"
-          ? empty
-          : verdict === "netColor"
-            ? netColor
-            : verdict === "unknown"
-              ? unknown
-              : matches.map((p) => `${p.symbol}, ${describeParticle(p).name}`).join("; "),
+      resultText,
     );
     const currentDetailsProperty = new PatternStringProperty(a11y.currentDetailsPatternStringProperty, {
       contents: contentsProperty,

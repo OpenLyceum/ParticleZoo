@@ -3,6 +3,7 @@ import {
   DECUPLET,
   EightfoldWayModel,
   equalSpacingPrediction,
+  multipletRows,
   OCTET,
   rowMeanMass,
 } from "../../src/eightfold-way/model/EightfoldWayModel.js";
@@ -36,5 +37,31 @@ describe("Eightfold Way", () => {
     expect(model.massCorrectProperty.value).toBe(true);
     model.predictedMassProperty.value = 1550;
     expect(model.massCorrectProperty.value).toBe(false);
+  });
+
+  it("describes each row on display and never leaks the hidden Ω⁻", () => {
+    const hidden = multipletRows(DECUPLET, false);
+    expect(hidden.map((row) => row.strangeness)).toEqual([0, -1, -2, -3]);
+    expect(hidden[3]).toMatchObject({ particles: [], meanMass: null, step: null });
+    expect(hidden[1]?.step).toBeCloseTo(rowMeanMass(-1) - rowMeanMass(0), 9);
+    expect(multipletRows(DECUPLET, true)[3]?.particles.map((p) => p.id)).toEqual(["Omega-"]);
+    expect(multipletRows(OCTET, false).map((row) => row.particles.length)).toEqual([2, 4, 2]);
+  });
+
+  it("reset hides the Ω⁻ and clears the prediction", () => {
+    const model = new EightfoldWayModel();
+    model.multipletProperty.value = "octet";
+    model.setPredictedQuark(0, "s");
+    model.predictedChargeProperty.value = -1;
+    model.predictedMassProperty.value = 1700;
+    model.check();
+    model.reveal();
+    model.reset();
+    expect(model.multipletProperty.value).toBe("decuplet");
+    expect(model.predictedQuarksProperty.value).toEqual(["u", "d", "s"]);
+    expect(model.predictedChargeProperty.value).toBe(0);
+    expect(model.predictedMassProperty.value).toBe(1600);
+    expect(model.checkedProperty.value).toBe(false);
+    expect(model.revealedProperty.value).toBe(false);
   });
 });

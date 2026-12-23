@@ -90,6 +90,11 @@ export class StringManager {
     };
   }
 
+  /** Spoken quark and particle names, shared by every screen. */
+  public getCommonA11yStrings() {
+    return stringProperties.a11y.common;
+  }
+
   /** Accessibility strings for the Hadron Builder screen. */
   public getHadronBuilderA11yStrings() {
     return stringProperties.a11y.hadronBuilder;
@@ -140,7 +145,7 @@ export class StringManager {
     return stringProperties.reactionCourt;
   }
 
-  /** Accessibility strings for every screen, one group per screen key. */
+  /** Accessibility strings for every screen, one group per screen key, plus "common". */
   public getA11yStrings() {
     return stringProperties.a11y;
   }

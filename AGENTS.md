@@ -42,6 +42,8 @@ Physics: [`doc/model.md`](doc/model.md). Architecture and decisions:
 | `src/confinement/model/ConfinementModel.ts` | Potential, breaking separation, fragments |
 | `src/eightfold-way/model/EightfoldWayModel.ts` | Multiplets, I₃ positions, equal-spacing prediction, grading |
 | `src/common/view/QuarkNode.ts` | Quark/antiquark ball with colour-charge rim |
+| `src/common/view/spokenNames.ts` | Screen-reader names for quarks and particles (never use symbols there) |
+| `src/common/view/stringPropertiesOf.ts` | Dependencies for text assembled from several strings, so a language switch is complete |
 | `src/preferences/ParticleZooPreferencesModel.ts` | `animateColorCharge` preference |
 
 ## Common components

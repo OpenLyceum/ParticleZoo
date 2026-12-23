@@ -86,22 +86,33 @@ export const PRESETS: readonly Preset[] = [
   { id: "photonPair", before: ["gamma"], after: ["e-", "e+"] },
 ];
 
+export type Reaction = { readonly before: readonly Particle[]; readonly after: readonly Particle[] };
+
+const EMPTY_REACTION: Reaction = { before: [], after: [] };
+
 export class ReactionCourtModel implements TModel {
-  public readonly beforeProperty = new Property<readonly Particle[]>([]);
-  public readonly afterProperty = new Property<readonly Particle[]>([]);
+  private readonly _reactionProperty = new Property<Reaction>(EMPTY_REACTION);
+  /** Both sides in one value, so listeners never see a new side with an old one. */
+  public readonly reactionProperty: TReadOnlyProperty<Reaction> = this._reactionProperty;
   public readonly sideProperty = new StringUnionProperty<Side>("before", { validValues: SIDES });
   public readonly showDiagramProperty = new BooleanProperty(false);
   public readonly bosonProperty = new Property<Boson | null>(null);
   public readonly slotChoicesProperty = new Property<readonly (string | null)[]>([]);
 
+  /** Whether the active side has room for another particle. */
+  public readonly canAddProperty: TReadOnlyProperty<boolean>;
   public readonly judgementProperty: TReadOnlyProperty<Judgement>;
   public readonly diagramProperty: TReadOnlyProperty<DiagramTemplate | null>;
   /** Per-vertex result, or null while a blank on that vertex is unfilled. */
   public readonly vertexChecksProperty: TReadOnlyProperty<readonly (VertexCheck | null)[]>;
 
   public constructor() {
-    this.judgementProperty = new DerivedProperty([this.beforeProperty, this.afterProperty], judge);
-    this.diagramProperty = new DerivedProperty([this.beforeProperty, this.afterProperty], (before, after) =>
+    this.judgementProperty = new DerivedProperty([this.reactionProperty], ({ before, after }) => judge(before, after));
+    this.canAddProperty = new DerivedProperty(
+      [this.reactionProperty, this.sideProperty],
+      (reaction, side) => reaction[side].length < (side === "before" ? MAX_BEFORE : MAX_AFTER),
+    );
+    this.diagramProperty = new DerivedProperty([this.reactionProperty], ({ before, after }) =>
       diagramFor(
         before.map((p) => p.id),
         after.map((p) => p.id),
@@ -135,30 +146,33 @@ export class ReactionCourtModel implements TModel {
 
   /** Adds a particle to the active side; switches to "after" once "before" is full. */
   public add(id: string): void {
-    const particle = particleById(id);
-    if (this.sideProperty.value === "before") {
-      if (this.beforeProperty.value.length < MAX_BEFORE) {
-        this.beforeProperty.value = [...this.beforeProperty.value, particle];
-      }
-    } else if (this.afterProperty.value.length < MAX_AFTER) {
-      this.afterProperty.value = [...this.afterProperty.value, particle];
+    if (!this.canAddProperty.value) {
+      return;
     }
+    const side = this.sideProperty.value;
+    const reaction = this.reactionProperty.value;
+    const next = [...reaction[side], particleById(id)];
+    if (side === "before" && next.length >= MAX_BEFORE) {
+      this.sideProperty.value = "after";
+    }
+    this._reactionProperty.value = { ...reaction, [side]: next };
   }
 
   public remove(side: Side, index: number): void {
-    const property = side === "before" ? this.beforeProperty : this.afterProperty;
-    property.value = property.value.filter((_, i) => i !== index);
+    const reaction = this.reactionProperty.value;
+    this._reactionProperty.value = { ...reaction, [side]: reaction[side].filter((_, i) => i !== index) };
   }
 
   public clear(): void {
-    this.beforeProperty.value = [];
-    this.afterProperty.value = [];
+    this._reactionProperty.value = EMPTY_REACTION;
     this.sideProperty.value = "before";
   }
 
   public loadPreset(preset: Preset): void {
-    this.beforeProperty.value = preset.before.map(particleById);
-    this.afterProperty.value = preset.after.map(particleById);
+    this._reactionProperty.value = {
+      before: preset.before.map(particleById),
+      after: preset.after.map(particleById),
+    };
     this.sideProperty.value = "after";
   }
 

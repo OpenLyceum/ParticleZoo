@@ -21,7 +21,7 @@
     "eta": "êta",
     "etaPrime": "êta prime",
     "dMeson": "méson D",
-    "dsMeson": "méson D_s",
+    "dsMeson": "méson Dₛ",
     "etaC": "êta-c",
     "bMeson": "méson B",
     "rho": "rhô",
@@ -39,7 +39,12 @@
     "delta": "delta",
     "sigmaStar": "sigma étoile",
     "xiStar": "xi étoile",
-    "omegaBaryon": "baryon oméga"
+    "omegaBaryon": "baryon oméga",
+    "bsMeson": "méson Bₛ",
+    "bcMeson": "méson B-c",
+    "xiC": "xi charmé",
+    "omegaC": "oméga charmé",
+    "lambdaB": "lambda beau"
   },
   "common": {
     "meson": "méson",
@@ -67,10 +72,11 @@
     "no": "non",
     "empty": "Ajoutez des quarks pour construire un hadron.",
     "netColor": "Charge de couleur nette : cela ne peut exister seul. Un hadron demande qqq, q̄q̄q̄ ou qq̄.",
-    "unknown": "Neutre en couleur, mais aucun hadron connu n’a ce contenu et ce spin.",
+    "unknown": "Neutre en couleur, mais cette combinaison n’est pas dans le catalogue de cette simulation. Elle peut tout de même exister.",
     "tryOtherSpin": "Essayez l’autre spin.",
-    "ambiguousNote": "Mêmes quarks, arrangement interne différent : les deux particules existent.",
-    "removeQuarkPattern": "Retirer {{quark}} du sac"
+    "ambiguousNote": "Mêmes quarks, arrangement interne différent : toutes ces particules existent.",
+    "removeQuarkPattern": "Retirer un {{quark}} du sac",
+    "pauli": "Trois quarks identiques dans l’état fondamental ne peuvent pas avoir un spin ½ (principe de Pauli)."
   },
   "eightfoldWay": {
     "decuplet": "Décuplet (spin 3/2)",
@@ -78,7 +84,7 @@
     "yearNote": "Tel que connu en 1962",
     "predictTitle": "Prédire la particule manquante",
     "quarkContent": "Contenu en quarks",
-    "cycleQuarkPattern": "Quark {{slot}} : {{flavor}}. Activez pour changer.",
+    "cycleQuarkPattern": "Case {{slot}} : {{flavor}}. Activez pour changer.",
     "charge": "Charge Q",
     "impliedChargePattern": "Ces quarks donnent Q = {{value}}",
     "mass": "Masse",
@@ -139,12 +145,11 @@
     "reasonTau": "nombre tauique non conservé",
     "reasonEnergy": "masse-énergie insuffisante",
     "reasonFlavorJump": "l’étrangeté varie de 2 ou plus",
-    "allowedStrong": "Permis par l’interaction forte. Prévoir τ ~ 10⁻²³ s.",
-    "allowedEm": "Permis par l’interaction électromagnétique. Prévoir τ ~ 10⁻²⁰ à 10⁻¹⁶ s.",
-    "allowedWeak": "Permis par l’interaction faible. Prévoir τ ~ 10⁻¹⁰ s ou plus.",
-    "allowedWeakFlavor": "Permis par l’interaction faible (l’étrangeté change). Prévoir τ ~ 10⁻¹⁰ s ou plus.",
+    "allowedStrong": "Permis par l’interaction forte.",
+    "allowedEm": "Permis par l’interaction électromagnétique.",
+    "allowedWeak": "Permis par l’interaction faible.",
+    "allowedWeakFlavor": "Permis par l’interaction faible (l’étrangeté change).",
     "measuredPattern": "Mesuré : τ({{particle}}) = {{value}} s",
-    "stableNote": "Cette particule est stable.",
     "showDiagram": "Tracer le diagramme des quarks",
     "hideDiagram": "Retour à la palette",
     "diagramTitle": "Diagramme au niveau des quarks (le temps monte)",
@@ -158,6 +163,15 @@
     "balanced": "équilibré",
     "unfilled": "remplissez les cases",
     "time": "temps",
+    "reasonMomentum": "un seul produit ne peut pas conserver la quantité de mouvement",
+    "lifetimeStrong": "Prévoir τ ~ 10⁻²³ s.",
+    "lifetimeEm": "Prévoir τ ~ 10⁻²⁰ à 10⁻¹⁶ s.",
+    "lifetimeWeak": "Prévoir τ ~ 10⁻¹³ s ou plus.",
+    "lifetimeSlower": "Des règles non vérifiées ici ralentissent cette désintégration.",
+    "lifetimeFaster": "D’autres désintégrations, plus rapides, fixent cette durée de vie.",
+    "outcomeCorrect": "C’est bien le diagramme des quarks de la réaction.",
+    "outcomeWrongLines": "Les deux vertex s’équilibrent, mais ces lignes ne donnent pas les particules de la réaction.",
+    "outcomeWrongBoson": "Les deux vertex s’équilibrent, mais une interaction plus forte domine. Essayez un autre boson.",
     "presetNames": {
       "betaDecay": "Désintégration β du neutron",
       "lambdaDecay": "Désintégration du Λ⁰",
@@ -176,6 +190,80 @@
     }
   },
   "a11y": {
+    "common": {
+      "quarks": {
+        "u": "quark up",
+        "d": "quark down",
+        "s": "quark étrange",
+        "c": "quark charmé",
+        "b": "quark beau"
+      },
+      "antiquarks": {
+        "u": "antiquark up",
+        "d": "antiquark down",
+        "s": "antiquark étrange",
+        "c": "antiquark charmé",
+        "b": "antiquark beau"
+      },
+      "particles": {
+        "electron": "électron",
+        "muon": "muon",
+        "tau": "tau",
+        "electronNeutrino": "neutrino électronique",
+        "muonNeutrino": "neutrino muonique",
+        "tauNeutrino": "neutrino tauique",
+        "photon": "photon",
+        "wBoson": "W {{charge}}",
+        "zBoson": "boson Z",
+        "pion": "pi {{charge}}",
+        "kaon": "K {{charge}}",
+        "eta": "êta",
+        "etaPrime": "êta prime",
+        "dMeson": "D {{charge}}",
+        "dsMeson": "D S {{charge}}",
+        "etaC": "êta C",
+        "bMeson": "B {{charge}}",
+        "bsMeson": "B S {{charge}}",
+        "bcMeson": "B C {{charge}}",
+        "rho": "rhô {{charge}}",
+        "omegaMeson": "méson oméga",
+        "kStar": "K étoile {{charge}}",
+        "phiMeson": "phi",
+        "jpsi": "J psi",
+        "upsilon": "upsilon",
+        "proton": "proton",
+        "neutron": "neutron",
+        "lambdaBaryon": "lambda",
+        "sigma": "sigma {{charge}}",
+        "xi": "xi {{charge}}",
+        "lambdaC": "lambda C {{charge}}",
+        "xiC": "xi C {{charge}}",
+        "omegaC": "oméga C",
+        "lambdaB": "lambda B",
+        "delta": "delta {{charge}}",
+        "sigmaStar": "sigma étoile {{charge}}",
+        "xiStar": "xi étoile {{charge}}",
+        "omegaBaryon": "oméga {{charge}}"
+      },
+      "antiparticles": {
+        "electron": "positron",
+        "muon": "antimuon",
+        "tau": "antitau",
+        "electronNeutrino": "antineutrino électronique",
+        "muonNeutrino": "antineutrino muonique",
+        "tauNeutrino": "antineutrino tauique",
+        "proton": "antiproton",
+        "neutron": "antineutron"
+      },
+      "antiPattern": "anti-{{name}}",
+      "charges": {
+        "minus2": "double moins",
+        "minus1": "moins",
+        "zero": "zéro",
+        "plus1": "plus",
+        "plus2": "double plus"
+      }
+    },
     "hadronBuilder": {
       "screenSummary": {
         "playArea": "La zone de jeu contient une palette de quarks et d’antiquarks et un sac qui en accepte trois au plus. Des affichages donnent la charge, le nombre baryonique, l’étrangeté, le spin et la couleur du sac, et nomment le hadron obtenu.",
@@ -185,7 +273,7 @@
       "currentDetailsPattern": "Le sac contient {{contents}}. {{result}}",
       "emptyBag": "rien",
       "controls": {
-        "addQuarkPattern": "Ajouter le quark {{quark}} au sac",
+        "addQuarkPattern": "Ajouter un {{quark}} au sac",
         "spin": "Spin total",
         "clear": "Vider le sac"
       },
@@ -195,7 +283,8 @@
       },
       "responses": {
         "bagUpdatedPattern": "Sac mis à jour : {{contents}}. {{result}}"
-      }
+      },
+      "netColor": "Charge de couleur nette : cela ne peut exister seul. Un hadron demande trois quarks, trois antiquarks, ou un quark et un antiquark."
     },
     "eightfoldWay": {
       "screenSummary": {
@@ -203,7 +292,7 @@
         "controlArea": "Le panneau de prédiction règle le contenu en quarks, la charge et la masse de la particule manquante, puis vérifie ou révèle la réponse. Un sélecteur affiche plutôt l’octet.",
         "interactionHint": "Lisez les écarts de masse entre les rangées, puis prédisez la particule à l’étrangeté −3."
       },
-      "currentDetailsPattern": "Prédiction : quarks {{quarks}}, charge {{charge}}, masse {{mass}} MeV.",
+      "currentDetailsPattern": "Décuplet affiché. Prédiction : {{quarks}}, charge {{charge}}, masse {{mass}} MeV.",
       "revealedDetails": "L’oméga moins a été révélé.",
       "controls": {
         "multiplet": "Multiplet",
@@ -214,8 +303,21 @@
       },
       "responses": {
         "predictionAllCorrect": "La prédiction correspond à l’oméga moins pour le contenu en quarks, la charge et la masse.",
-        "predictionNeedsAdjustment": "Prédiction vérifiée ; ajustez le contenu en quarks, la charge ou la masse qui ne correspond pas.",
-        "omegaRevealed": "Oméga moins révélé : trois quarks étranges, charge moins un, masse 1672 MeV."
+        "omegaRevealed": "Oméga moins révélé : trois quarks étranges, charge moins un, masse 1672 MeV.",
+        "wrongItemsPattern": "Prédiction vérifiée. Ne correspond pas : {{items}}.",
+        "rightItemsPattern": "Correspond : {{items}}."
+      },
+      "octetDetails": "Octet affiché : huit baryons de spin un demi, sigma zéro et lambda partageant le centre.",
+      "rowsTitle": "Rangées du multiplet selon l’étrangeté, masses en MeV :",
+      "rowPattern": "Étrangeté {{strangeness}} : {{members}}.",
+      "memberPattern": "{{particle}} {{mass}}",
+      "emptyPlace": "une place vide, encore à prédire",
+      "meanPattern": "Masse moyenne {{mean}}.",
+      "stepPattern": "Écart avec la rangée du dessus : {{step}}.",
+      "items": {
+        "quarks": "contenu en quarks",
+        "charge": "charge",
+        "mass": "masse"
       }
     },
     "confinement": {
@@ -235,7 +337,8 @@
       },
       "responses": {
         "pairRejoined": "Paire quark-antiquark réunie dans le tube de flux de couleur."
-      }
+      },
+      "currentDetailsBrokenPattern": "La corde a cassé à r = {{r}} femtomètres. Une nouvelle paire s’est formée, {{quark}} et {{antiquark}} : vous tenez maintenant {{left}} et {{right}}, pas un quark libre."
     },
     "reactionCourt": {
       "screenSummary": {
@@ -253,10 +356,23 @@
         "removePattern": "Retirer {{particle}}",
         "diagram": "Afficher ou masquer le diagramme des quarks",
         "bosonPattern": "Boson échangé : {{value}}. Activez pour changer.",
-        "slotPattern": "Ligne manquante : {{value}}. Activez pour changer."
+        "slotPattern": "Vertex {{n}}, {{line}}. Activez pour changer."
       },
       "responses": {
-        "verdictUpdatedPattern": "Réaction mise à jour : {{reaction}}. {{verdict}}"
+        "verdictUpdatedPattern": "Réaction mise à jour : {{reaction}}. {{verdict}}",
+        "vertexUpdatedPattern": "Vertex {{n}} : {{status}}."
+      },
+      "reactionPattern": "{{before}} avant la flèche ; {{after}} après",
+      "emptySide": "rien",
+      "diagram": {
+        "introPattern": "Diagramme au niveau des quarks, le temps vers le haut, pour {{reaction}}.",
+        "spectatorsPattern": "Spectateurs : {{quarks}}.",
+        "bosonPattern": "Boson échangé entre les vertex : {{boson}}.",
+        "vertexPattern": "Vertex {{n}} : {{legs}} ; {{status}}.",
+        "incomingPattern": "entrée : {{line}}",
+        "outgoingPattern": "sortie : {{line}}",
+        "blank": "case vide",
+        "gluon": "gluon"
       }
     }
   },

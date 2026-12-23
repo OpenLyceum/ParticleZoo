@@ -14,7 +14,7 @@ import { StringManager } from "../../i18n/StringManager.js";
 import ParticleZooColors from "../../ParticleZooColors.js";
 import { FONTS } from "../../ParticleZooConstants.js";
 import type { ReactionCourtModel } from "../model/ReactionCourtModel.js";
-import { verdictSentences } from "./courtStrings.js";
+import { COURT_TEXT_DEPENDENCIES, verdictSentences } from "./courtStrings.js";
 
 export class VerdictPanel extends ParticleZooPanel {
   public constructor(model: ReactionCourtModel, width: number) {
@@ -33,21 +33,19 @@ export class VerdictPanel extends ParticleZooPanel {
       lineWrap: width - VERDICT_PANEL_SETTINGS.MEASURED_LINE_WRAP_OFFSET,
     });
 
-    Multilink.multilink(
-      [model.judgementProperty, model.beforeProperty, strings.incompleteStringProperty],
-      (judgement, before) => {
-        const sentences = verdictSentences(judgement, before);
-        verdict.string = sentences.verdict;
-        measured.string = sentences.measured;
-        const kind = judgement.verdict.kind;
-        verdict.fill =
-          kind === "forbidden"
-            ? ParticleZooColors.badProperty
-            : kind === "allowed"
-              ? ParticleZooColors.goodProperty
-              : ParticleZooColors.textColorProperty;
-      },
-    );
+    Multilink.multilinkAny([model.judgementProperty, model.reactionProperty, ...COURT_TEXT_DEPENDENCIES], () => {
+      const judgement = model.judgementProperty.value;
+      const sentences = verdictSentences(judgement, model.reactionProperty.value.before);
+      verdict.string = sentences.verdict;
+      measured.string = sentences.measured;
+      const kind = judgement.verdict.kind;
+      verdict.fill =
+        kind === "forbidden"
+          ? ParticleZooColors.badProperty
+          : kind === "allowed"
+            ? ParticleZooColors.goodProperty
+            : ParticleZooColors.textColorProperty;
+    });
 
     super(
       new VBox({

@@ -25,7 +25,7 @@ import { HADRON_BUILDER } from "../../ParticleZooConstants.js";
 
 const BAG_CAPACITY = HADRON_BUILDER.BAG_CAPACITY;
 
-const VERDICTS = ["empty", "netColor", "hadron", "unknown"] as const;
+const VERDICTS = ["empty", "netColor", "hadron", "pauli", "unknown"] as const;
 type Verdict = (typeof VERDICTS)[number];
 
 export class HadronBuilderModel implements TModel {
@@ -56,9 +56,22 @@ export class HadronBuilderModel implements TModel {
       bag.length >= 2 && isColorNeutral(bag) ? hadronsWithContent(contentKey(bag)) : [],
     );
     this.verdictProperty = new DerivedProperty(
-      [this.bagProperty, this.colorNeutralProperty, this.matchesProperty],
-      (bag, neutral, matches) =>
-        bag.length === 0 ? "empty" : !neutral ? "netColor" : matches.length > 0 ? "hadron" : "unknown",
+      [this.bagProperty, this.colorNeutralProperty, this.matchesProperty, this.spin2Property],
+      (bag, neutral, matches, spin2) => {
+        if (bag.length === 0) {
+          return "empty";
+        }
+        if (!neutral) {
+          return "netColor";
+        }
+        if (matches.length > 0) {
+          return "hadron";
+        }
+        // Three identical quarks need a symmetric spin state (3/2), so spin ½ is ruled out;
+        // any other miss only means the catalog has no entry.
+        const identical = bag.length === 3 && bag.every((q) => q.flavor === bag[0]?.flavor);
+        return identical && spin2 === 1 ? "pauli" : "unknown";
+      },
     );
 
     // Keep the chosen spin legal: default to the lower (ground-state) spin.

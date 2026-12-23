@@ -39,7 +39,12 @@
     "delta": "delta",
     "sigmaStar": "sigma-star",
     "xiStar": "xi-star",
-    "omegaBaryon": "omega baryon"
+    "omegaBaryon": "omega baryon",
+    "bsMeson": "B-sub-s meson",
+    "bcMeson": "B-sub-c meson",
+    "xiC": "charmed xi",
+    "omegaC": "charmed omega",
+    "lambdaB": "bottom lambda"
   },
   "common": {
     "meson": "meson",
@@ -67,10 +72,11 @@
     "no": "no",
     "empty": "Add quarks to build a hadron.",
     "netColor": "Net colour charge: this cannot exist alone. A hadron needs qqq, q̄q̄q̄ or qq̄.",
-    "unknown": "Colour neutral, but no known hadron has this content and spin.",
+    "unknown": "Colour neutral, but this combination is not in this sim’s catalogue. It may still exist.",
     "tryOtherSpin": "Try the other spin.",
-    "ambiguousNote": "Same quarks, different internal arrangement: both are real particles.",
-    "removeQuarkPattern": "Remove {{quark}} from the bag"
+    "ambiguousNote": "Same quarks, different internal arrangement: all of these are real particles.",
+    "removeQuarkPattern": "Remove {{quark}} from the bag",
+    "pauli": "Three identical quarks in the ground state cannot have spin ½ (Pauli principle)."
   },
   "eightfoldWay": {
     "decuplet": "Decuplet (spin 3/2)",
@@ -78,7 +84,7 @@
     "yearNote": "As known in 1962",
     "predictTitle": "Predict the missing particle",
     "quarkContent": "Quark content",
-    "cycleQuarkPattern": "Quark {{slot}}: {{flavor}}. Activate to change.",
+    "cycleQuarkPattern": "Slot {{slot}}: {{flavor}}. Activate to change.",
     "charge": "Charge Q",
     "impliedChargePattern": "These quarks give Q = {{value}}",
     "mass": "Mass",
@@ -139,12 +145,11 @@
     "reasonTau": "tau number not conserved",
     "reasonEnergy": "not enough mass–energy",
     "reasonFlavorJump": "strangeness changes by 2 or more",
-    "allowedStrong": "Allowed via the strong force. Expect τ ~ 10⁻²³ s.",
-    "allowedEm": "Allowed via the electromagnetic force. Expect τ ~ 10⁻²⁰ to 10⁻¹⁶ s.",
-    "allowedWeak": "Allowed via the weak force. Expect τ ~ 10⁻¹⁰ s or longer.",
-    "allowedWeakFlavor": "Allowed via the weak force (strangeness changes). Expect τ ~ 10⁻¹⁰ s or longer.",
+    "allowedStrong": "Allowed via the strong force.",
+    "allowedEm": "Allowed via the electromagnetic force.",
+    "allowedWeak": "Allowed via the weak force.",
+    "allowedWeakFlavor": "Allowed via the weak force (strangeness changes).",
     "measuredPattern": "Measured: τ({{particle}}) = {{value}} s",
-    "stableNote": "This particle is stable.",
     "showDiagram": "Draw the quark diagram",
     "hideDiagram": "Back to the palette",
     "diagramTitle": "Quark-level diagram (time runs up)",
@@ -158,6 +163,15 @@
     "balanced": "balances",
     "unfilled": "fill in the blanks",
     "time": "time",
+    "reasonMomentum": "momentum cannot be conserved with a single product",
+    "lifetimeStrong": "Expect τ ~ 10⁻²³ s.",
+    "lifetimeEm": "Expect τ ~ 10⁻²⁰ to 10⁻¹⁶ s.",
+    "lifetimeWeak": "Expect τ ~ 10⁻¹³ s or longer.",
+    "lifetimeSlower": "Rules not checked here slow this decay.",
+    "lifetimeFaster": "Other, faster decays set this lifetime.",
+    "outcomeCorrect": "This is the quark diagram of the reaction.",
+    "outcomeWrongLines": "Both vertices balance, but these lines do not make the particles in the reaction.",
+    "outcomeWrongBoson": "Both vertices balance, but a stronger force drives this reaction. Try another boson.",
     "presetNames": {
       "betaDecay": "Neutron β decay",
       "lambdaDecay": "Λ⁰ decay",
@@ -176,6 +190,80 @@
     }
   },
   "a11y": {
+    "common": {
+      "quarks": {
+        "u": "up quark",
+        "d": "down quark",
+        "s": "strange quark",
+        "c": "charm quark",
+        "b": "bottom quark"
+      },
+      "antiquarks": {
+        "u": "anti-up quark",
+        "d": "anti-down quark",
+        "s": "anti-strange quark",
+        "c": "anti-charm quark",
+        "b": "anti-bottom quark"
+      },
+      "particles": {
+        "electron": "electron",
+        "muon": "muon",
+        "tau": "tau",
+        "electronNeutrino": "electron neutrino",
+        "muonNeutrino": "muon neutrino",
+        "tauNeutrino": "tau neutrino",
+        "photon": "photon",
+        "wBoson": "W {{charge}}",
+        "zBoson": "Z boson",
+        "pion": "pi {{charge}}",
+        "kaon": "K {{charge}}",
+        "eta": "eta",
+        "etaPrime": "eta prime",
+        "dMeson": "D {{charge}}",
+        "dsMeson": "D S {{charge}}",
+        "etaC": "eta C",
+        "bMeson": "B {{charge}}",
+        "bsMeson": "B S {{charge}}",
+        "bcMeson": "B C {{charge}}",
+        "rho": "rho {{charge}}",
+        "omegaMeson": "omega meson",
+        "kStar": "K star {{charge}}",
+        "phiMeson": "phi",
+        "jpsi": "J psi",
+        "upsilon": "upsilon",
+        "proton": "proton",
+        "neutron": "neutron",
+        "lambdaBaryon": "lambda",
+        "sigma": "sigma {{charge}}",
+        "xi": "xi {{charge}}",
+        "lambdaC": "lambda C {{charge}}",
+        "xiC": "xi C {{charge}}",
+        "omegaC": "omega C",
+        "lambdaB": "lambda B",
+        "delta": "delta {{charge}}",
+        "sigmaStar": "sigma star {{charge}}",
+        "xiStar": "xi star {{charge}}",
+        "omegaBaryon": "omega {{charge}}"
+      },
+      "antiparticles": {
+        "electron": "positron",
+        "muon": "antimuon",
+        "tau": "antitau",
+        "electronNeutrino": "electron antineutrino",
+        "muonNeutrino": "muon antineutrino",
+        "tauNeutrino": "tau antineutrino",
+        "proton": "antiproton",
+        "neutron": "antineutron"
+      },
+      "antiPattern": "anti-{{name}}",
+      "charges": {
+        "minus2": "double minus",
+        "minus1": "minus",
+        "zero": "zero",
+        "plus1": "plus",
+        "plus2": "double plus"
+      }
+    },
     "hadronBuilder": {
       "screenSummary": {
         "playArea": "The play area has a palette of quarks and antiquarks and a bag that holds up to three of them. Readouts show the bag's charge, baryon number, strangeness, spin and colour, and name the hadron it makes.",
@@ -185,7 +273,7 @@
       "currentDetailsPattern": "The bag holds {{contents}}. {{result}}",
       "emptyBag": "nothing",
       "controls": {
-        "addQuarkPattern": "Add {{quark}} quark to the bag",
+        "addQuarkPattern": "Add {{quark}} to the bag",
         "spin": "Total spin",
         "clear": "Empty the bag"
       },
@@ -195,7 +283,8 @@
       },
       "responses": {
         "bagUpdatedPattern": "Bag updated: {{contents}}. {{result}}"
-      }
+      },
+      "netColor": "Net colour charge: this cannot exist alone. A hadron needs three quarks, three antiquarks, or a quark and an antiquark."
     },
     "eightfoldWay": {
       "screenSummary": {
@@ -203,7 +292,7 @@
         "controlArea": "The prediction panel sets the missing particle's quark content, charge and mass, then checks or reveals the answer. A switch shows the octet instead.",
         "interactionHint": "Read the mass steps between rows, then predict the particle at strangeness −3."
       },
-      "currentDetailsPattern": "Prediction: quarks {{quarks}}, charge {{charge}}, mass {{mass}} MeV.",
+      "currentDetailsPattern": "Decuplet shown. Prediction: {{quarks}}, charge {{charge}}, mass {{mass}} MeV.",
       "revealedDetails": "The omega-minus has been revealed.",
       "controls": {
         "multiplet": "Multiplet",
@@ -214,8 +303,21 @@
       },
       "responses": {
         "predictionAllCorrect": "Prediction matches the omega-minus on quark content, charge, and mass.",
-        "predictionNeedsAdjustment": "Prediction checked; adjust any mismatched quark content, charge, or mass.",
-        "omegaRevealed": "Omega-minus revealed: three strange quarks, charge minus one, mass 1672 MeV."
+        "omegaRevealed": "Omega-minus revealed: three strange quarks, charge minus one, mass 1672 MeV.",
+        "wrongItemsPattern": "Prediction checked. Does not match: {{items}}.",
+        "rightItemsPattern": "Matches: {{items}}."
+      },
+      "octetDetails": "Octet shown: eight spin one-half baryons, with sigma zero and lambda sharing the centre.",
+      "rowsTitle": "Multiplet rows by strangeness, masses in MeV:",
+      "rowPattern": "Strangeness {{strangeness}}: {{members}}.",
+      "memberPattern": "{{particle}} {{mass}}",
+      "emptyPlace": "one empty place, still to be predicted",
+      "meanPattern": "Mean mass {{mean}}.",
+      "stepPattern": "Step from the row above: {{step}}.",
+      "items": {
+        "quarks": "quark content",
+        "charge": "charge",
+        "mass": "mass"
       }
     },
     "confinement": {
@@ -235,7 +337,8 @@
       },
       "responses": {
         "pairRejoined": "Quark-antiquark pair rejoined inside the colour flux tube."
-      }
+      },
+      "currentDetailsBrokenPattern": "The string snapped at r = {{r}} femtometres. A new pair formed, {{quark}} and {{antiquark}}: you now hold {{left}} and {{right}}, not a free quark."
     },
     "reactionCourt": {
       "screenSummary": {
@@ -253,10 +356,23 @@
         "removePattern": "Remove {{particle}}",
         "diagram": "Show or hide the quark diagram",
         "bosonPattern": "Exchanged boson: {{value}}. Activate to change.",
-        "slotPattern": "Missing line: {{value}}. Activate to change."
+        "slotPattern": "Vertex {{n}}, {{line}}. Activate to change."
       },
       "responses": {
-        "verdictUpdatedPattern": "Reaction updated: {{reaction}}. {{verdict}}"
+        "verdictUpdatedPattern": "Reaction updated: {{reaction}}. {{verdict}}",
+        "vertexUpdatedPattern": "Vertex {{n}}: {{status}}."
+      },
+      "reactionPattern": "{{before}} before the arrow; {{after}} after it",
+      "emptySide": "nothing",
+      "diagram": {
+        "introPattern": "Quark-level diagram, time running up, for {{reaction}}.",
+        "spectatorsPattern": "Spectators: {{quarks}}.",
+        "bosonPattern": "Boson exchanged between the vertices: {{boson}}.",
+        "vertexPattern": "Vertex {{n}}: {{legs}}; {{status}}.",
+        "incomingPattern": "incoming {{line}}",
+        "outgoingPattern": "outgoing {{line}}",
+        "blank": "blank",
+        "gluon": "gluon"
       }
     }
   },

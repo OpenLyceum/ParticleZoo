@@ -65,7 +65,7 @@ describe("Rebuilt nodes release their localized labels", () => {
   it("BagNode disposes each quark's accessible name when the bag rebuilds", async () => {
     const strings = StringManager.getInstance().getHadronBuilderStrings();
     const model = new HadronBuilderModel();
-    new BagNode(model, 100, new ParticleZooPreferencesModel());
+    new BagNode(model, 100, new ParticleZooPreferencesModel(), () => undefined);
     await expectNoListenerGrowth(
       [
         strings.removeQuarkPatternStringProperty,

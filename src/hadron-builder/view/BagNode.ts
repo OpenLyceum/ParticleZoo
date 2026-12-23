@@ -5,13 +5,14 @@ import { BAG_NODE_SETTINGS } from "../../ParticleZooConstants.js";
  * The "bag" (the MIT-bag picture of a hadron) that holds the student's quarks.
  * Constituents swap colour charge over time, as gluon exchange does: in a
  * baryon the three colours rotate; in a meson the colour–anticolour pair
- * cycles together. Clicking a constituent removes it.
+ * cycles together. Clicking or tapping a constituent, or pressing Enter or
+ * Space on it, removes it.
  */
 
 import { PatternStringProperty } from "scenerystack/axon";
-import { Circle, Node, Text } from "scenerystack/scenery";
-import { quarkSymbol } from "../../common/model/quarks.js";
+import { Circle, FireListener, Node, Text } from "scenerystack/scenery";
 import { QuarkNode } from "../../common/view/QuarkNode.js";
+import { spokenQuarkProperty } from "../../common/view/spokenNames.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import ParticleZooColors from "../../ParticleZooColors.js";
 import { FONTS, HADRON_BUILDER } from "../../ParticleZooConstants.js";
@@ -37,7 +38,15 @@ export class BagNode extends Node {
 
   private readonly preferences: ParticleZooPreferencesModel;
 
-  public constructor(model: HadronBuilderModel, radius: number, preferences: ParticleZooPreferencesModel) {
+  /**
+   * @param focusWhenEmptied - moves keyboard focus on when the last constituent is removed while focused
+   */
+  public constructor(
+    model: HadronBuilderModel,
+    radius: number,
+    preferences: ParticleZooPreferencesModel,
+    focusWhenEmptied: () => void,
+  ) {
     super();
     this.preferences = preferences;
     this.radius = radius;
@@ -63,6 +72,7 @@ export class BagNode extends Node {
 
     model.bagProperty.link((bag) => {
       hint.visible = bag.length === 0;
+      const focusedIndex = this.constituents.findIndex((node) => node.focused);
       // disposeSubtree: disposing each QuarkNode fires its disposeEmitter, which releases the
       // accessible-name PatternStringProperty from the localized string. Disposing the ball, rim
       // and letter is only tidiness: their fill/stroke color Properties are subscribed only while
@@ -74,7 +84,7 @@ export class BagNode extends Node {
       this.constituents = bag.map((q, i) => {
         const angle = -Math.PI / 2 + (2 * Math.PI * i) / bag.length + (bag.length === 2 ? Math.PI / 2 : 0);
         const accessibleName = new PatternStringProperty(strings.removeQuarkPatternStringProperty, {
-          quark: quarkSymbol(q),
+          quark: spokenQuarkProperty(q),
         });
         const node = new QuarkNode(q, {
           radius: HADRON_BUILDER.CONSTITUENT_RADIUS,
@@ -86,11 +96,19 @@ export class BagNode extends Node {
         node.disposeEmitter.addListener(() => accessibleName.dispose());
         node.center =
           bag.length === 1 ? outline.center : outline.center.plusXY(spread * Math.cos(angle), spread * Math.sin(angle));
-        node.addInputListener({ click: () => model.removeAt(i) });
+        // Fires for the mouse, touch and the keyboard.
+        const fireListener = new FireListener({ fire: () => model.removeAt(i) });
+        node.addInputListener(fireListener);
+        node.disposeEmitter.addListener(() => fireListener.dispose());
         return node;
       });
       this.constituentLayer.children = this.constituents;
       this.updateColors(model);
+      // The rebuild destroyed the focused button: go to the next constituent, or leave the bag.
+      if (focusedIndex >= 0) {
+        const next = this.constituents[Math.min(focusedIndex, this.constituents.length - 1)];
+        next ? next.focus() : focusWhenEmptied();
+      }
     });
     model.timeProperty.link(() => this.updateColors(model));
     this.preferences.animateColorChargeProperty.lazyLink(() => this.updateColors(model));

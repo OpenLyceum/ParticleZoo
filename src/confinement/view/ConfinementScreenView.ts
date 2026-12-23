@@ -185,6 +185,19 @@ export class ConfinementScreenView extends ScreenView {
     model.fragmentsProperty.link(updateReport);
     model.phaseProperty.link(updateReport);
     strings.brokenPatternStringProperty.lazyLink(updateReport);
+    strings.unknownMesonStringProperty.lazyLink(updateReport);
+
+    // Breaking the string disables the slider; a keyboard user moves on to Rejoin, as with the
+    // drag handle. Deferred until the slider has finished handling the key press.
+    model.phaseProperty.lazyLink((phase) => {
+      if (phase === "broken" && slider.focused) {
+        queueMicrotask(() => {
+          if (model.phaseProperty.value === "broken") {
+            rejoinButton.focus();
+          }
+        });
+      }
+    });
 
     const resetAllButton = new ResetAllButton({
       ...FLAT_RESET_ALL_BUTTON_OPTIONS,

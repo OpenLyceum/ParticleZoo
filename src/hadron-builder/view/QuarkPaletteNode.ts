@@ -10,9 +10,10 @@ import { QUARK_PALETTE_NODE_SETTINGS } from "../../ParticleZooConstants.js";
 import { PatternStringProperty } from "scenerystack/axon";
 import type { Vector2 } from "scenerystack/dot";
 import { DragListener, HBox, type Node, Text, VBox } from "scenerystack/scenery";
-import { FLAVORS, type Quark, quark, quarkSymbol } from "../../common/model/quarks.js";
+import { FLAVORS, type Quark, quark } from "../../common/model/quarks.js";
 import { ParticleZooPanel } from "../../common/ParticleZooPanel.js";
 import { QuarkNode } from "../../common/view/QuarkNode.js";
+import { spokenQuarkProperty } from "../../common/view/spokenNames.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import ParticleZooColors from "../../ParticleZooColors.js";
 import { FONTS, HADRON_BUILDER } from "../../ParticleZooConstants.js";
@@ -35,7 +36,7 @@ export class QuarkPaletteNode extends ParticleZooPanel {
         cursor: "pointer",
         tagName: "button",
         accessibleName: new PatternStringProperty(a11y.controls.addQuarkPatternStringProperty, {
-          quark: quarkSymbol(q),
+          quark: spokenQuarkProperty(q),
         }),
       });
       tile.addInputListener({ click: () => model.add(q) });
@@ -62,9 +63,9 @@ export class QuarkPaletteNode extends ParticleZooPanel {
             }
           },
           end: (event) => {
-            const point = event?.pointer.point ?? start;
-            const moved = point && start ? point.distance(start) : 0;
-            if (point && (moved < HADRON_BUILDER.CLICK_SLOP || dropTarget(point))) {
+            // No event means the drag was interrupted (a cancelled touch, say), so nothing is dropped.
+            const point = event?.pointer.point;
+            if (point && start && (point.distance(start) < HADRON_BUILDER.CLICK_SLOP || dropTarget(point))) {
               model.add(q);
             }
             ghost?.dispose();

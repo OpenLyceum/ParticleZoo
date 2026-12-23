@@ -17,6 +17,7 @@ import { FLAT_PANEL_PUSH_BUTTON_OPTIONS, LIGHT_SURFACE_TEXT_FILL } from "../../c
 import { PARTICLE_ZOO_NUMBER_CONTROL_OPTIONS } from "../../common/ParticleZooControlOptions.js";
 import { ParticleZooPanel } from "../../common/ParticleZooPanel.js";
 import { QuarkNode } from "../../common/view/QuarkNode.js";
+import { SPOKEN_NAME_DEPENDENCIES, spokenQuark } from "../../common/view/spokenNames.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import ParticleZooColors from "../../ParticleZooColors.js";
 import { EIGHTFOLD, FONTS } from "../../ParticleZooConstants.js";
@@ -53,7 +54,9 @@ export class PredictionPanel extends ParticleZooPanel {
         },
         accessibleName: new PatternStringProperty(strings.cycleQuarkPatternStringProperty, {
           slot: slot + 1,
-          flavor: flavorProperty,
+          flavor: DerivedProperty.deriveAny([flavorProperty, ...SPOKEN_NAME_DEPENDENCIES], () =>
+            spokenQuark(quark(flavorProperty.value)),
+          ),
         }),
       });
       flavorProperty.link((f) => {

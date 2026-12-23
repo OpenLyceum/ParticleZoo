@@ -10,6 +10,8 @@ import { roundSymmetric, toFixed } from "scenerystack/dot";
 import { StringUtils } from "scenerystack/phetcommon";
 import { ScreenSummaryContent } from "scenerystack/sim";
 import { Utterance } from "scenerystack/utterance-queue";
+import type { Particle } from "../../common/model/particleCatalog.js";
+import { SPOKEN_NAME_DEPENDENCIES, spokenParticle, spokenQuark } from "../../common/view/spokenNames.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import { CONFINEMENT_SCREEN_SUMMARY_CONTENT_SETTINGS } from "../../ParticleZooConstants.js";
 import type { ConfinementModel } from "../model/ConfinementModel.js";
@@ -26,20 +28,32 @@ export class ConfinementScreenSummaryContent extends ScreenSummaryContent {
       r: separationTextProperty,
       energy: energyTextProperty,
     });
-    const detailsProperty = new DerivedProperty(
-      [bound, model.phaseProperty, model.fragmentsProperty, strings.brokenPatternStringProperty],
-      (boundText, phase, fragments, pattern) =>
-        phase === "broken" && fragments
-          ? StringUtils.fillIn(pattern, {
+    const mesonName = (meson: Particle | null) =>
+      meson ? spokenParticle(meson) : strings.unknownMesonStringProperty.value;
+    const detailsProperty = DerivedProperty.deriveAny(
+      [
+        bound,
+        model.phaseProperty,
+        model.fragmentsProperty,
+        a11y.currentDetailsBrokenPatternStringProperty,
+        strings.unknownMesonStringProperty,
+        ...SPOKEN_NAME_DEPENDENCIES,
+      ],
+      () => {
+        const fragments = model.fragmentsProperty.value;
+        return model.phaseProperty.value === "broken" && fragments
+          ? StringUtils.fillIn(a11y.currentDetailsBrokenPatternStringProperty.value, {
               r: toFixed(
                 model.separationProperty.value,
                 CONFINEMENT_SCREEN_SUMMARY_CONTENT_SETTINGS.DETAILS_DECIMAL_PLACES,
               ),
-              pair: fragments[1].quarks[0].flavor,
-              left: fragments[0].meson?.symbol ?? "?",
-              right: fragments[1].meson?.symbol ?? "?",
+              quark: spokenQuark(fragments[1].quarks[0]),
+              antiquark: spokenQuark(fragments[0].quarks[1]),
+              left: mesonName(fragments[0].meson),
+              right: mesonName(fragments[1].meson),
             })
-          : boundText,
+          : bound.value;
+      },
     );
     super({
       playAreaContent: a11y.screenSummary.playAreaStringProperty,

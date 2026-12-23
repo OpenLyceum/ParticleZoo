@@ -71,6 +71,7 @@ export class HadronReadoutPanel extends ParticleZooPanel {
     model.colorNeutralProperty.link(updateNeutral);
     model.bagProperty.link(updateNeutral);
     strings.yesStringProperty.lazyLink(updateNeutral);
+    strings.noStringProperty.lazyLink(updateNeutral);
 
     const grid = new GridBox({
       xSpacing: HADRON_BUILDER.READOUT_X_SPACING,

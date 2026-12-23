@@ -7,29 +7,21 @@ import { LEDGER_PANEL_SETTINGS } from "../../ParticleZooConstants.js";
  * mass–energy line.
  */
 
-import { Multilink } from "scenerystack/axon";
-import { GridBox, type Node, RichText, Text, VBox } from "scenerystack/scenery";
+import { Multilink, type TReadOnlyProperty } from "scenerystack/axon";
+import { GridBox, Node, RichText, Text, VBox } from "scenerystack/scenery";
 import { formatSigned } from "../../common/model/quarks.js";
 import { ParticleZooPanel } from "../../common/ParticleZooPanel.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import ParticleZooColors from "../../ParticleZooColors.js";
 import { FONTS } from "../../ParticleZooConstants.js";
 import type { ReactionCourtModel } from "../model/ReactionCourtModel.js";
-import type { LedgerRow } from "../model/reactionRules.js";
-import { energyLine, ledgerLabel } from "./courtStrings.js";
+import { COURT_TEXT_DEPENDENCIES, energyLine } from "./courtStrings.js";
 
 export class LedgerPanel extends ParticleZooPanel {
   public constructor(model: ReactionCourtModel, width: number) {
     const strings = StringManager.getInstance().getReactionCourtStrings();
-    const text = (
-      s: string,
-      options: { bold?: boolean; fill?: typeof ParticleZooColors.textColorProperty; small?: boolean } = {},
-    ) =>
-      new Text(s, {
-        font: options.small ? FONTS.SMALL : options.bold ? FONTS.CONTROL_BOLD : FONTS.CONTROL,
-        fill: options.fill ?? ParticleZooColors.textColorProperty,
-        maxWidth: width * 0.5,
-      });
+    const text = (content: TReadOnlyProperty<string> | string, font: string) =>
+      new Text(content, { font, fill: ParticleZooColors.textColorProperty, maxWidth: width * 0.5 });
     const title = new Text(strings.ledgerTitleStringProperty, {
       font: FONTS.CONTROL_BOLD,
       fill: ParticleZooColors.textColorProperty,
@@ -51,51 +43,48 @@ export class LedgerPanel extends ParticleZooPanel {
       maxWidth: width - LEDGER_PANEL_SETTINGS.NOTE_MAX_WIDTH_OFFSET,
     });
 
-    const ledgerRow = (row: LedgerRow, complete: boolean): Node[] => {
-      const weakOnly = row.key === "strangeness" && row.before !== row.after && row.conserved;
-      const mark = complete ? (weakOnly ? "~" : row.conserved ? "✓" : "✗") : "";
-      const fill = weakOnly
-        ? ParticleZooColors.highlightProperty
-        : row.conserved
-          ? ParticleZooColors.goodProperty
-          : ParticleZooColors.badProperty;
-      return [
-        new RichText(ledgerLabel(row.key), {
-          font: FONTS.CONTROL,
-          fill: ParticleZooColors.textColorProperty,
-          maxWidth: width * 0.5,
-          layoutOptions: { xAlign: "left" },
-        }),
-        text(formatSigned(row.before)),
-        text(formatSigned(row.after)),
-        text(mark, { bold: true, fill }),
-      ];
-    };
+    // One persistent row per quantity: labels follow the language, numbers follow the reaction.
+    const header = (property: TReadOnlyProperty<string>) => text(property, FONTS.SMALL);
+    const rows = model.judgementProperty.value.rows.map(({ key }) => ({
+      label: new RichText(strings[`${key}StringProperty`], {
+        font: FONTS.CONTROL,
+        fill: ParticleZooColors.textColorProperty,
+        maxWidth: width * 0.5,
+        layoutOptions: { xAlign: "left" },
+      }),
+      before: text("", FONTS.CONTROL),
+      after: text("", FONTS.CONTROL),
+      mark: text("", FONTS.CONTROL_BOLD),
+    }));
+    grid.rows = [
+      [new Node(), header(strings.ledgerBeforeStringProperty), header(strings.ledgerAfterStringProperty), new Node()],
+      ...rows.map((row) => [row.label, row.before, row.after, row.mark]),
+    ];
 
-    Multilink.multilink(
-      [model.judgementProperty, model.beforeProperty, model.afterProperty, strings.ledgerBeforeStringProperty],
-      (judgement, before, after) => {
-        const rows: Node[][] = [
-          [
-            text(""),
-            text(strings.ledgerBeforeStringProperty.value, { small: true }),
-            text(strings.ledgerAfterStringProperty.value, { small: true }),
-            text(""),
-          ],
-        ];
-        const complete = before.length > 0 && after.length > 0;
-        rows.push(...judgement.rows.map((row) => ledgerRow(row, complete)));
-        for (const child of grid.children) {
-          child.disposeSubtree();
+    Multilink.multilinkAny([model.judgementProperty, model.reactionProperty, ...COURT_TEXT_DEPENDENCIES], () => {
+      const judgement = model.judgementProperty.value;
+      const { before, after } = model.reactionProperty.value;
+      const complete = before.length > 0 && after.length > 0;
+      judgement.rows.forEach((result, i) => {
+        const row = rows[i];
+        if (!row) {
+          return;
         }
-        grid.rows = rows;
-        const showEnergy = before.length > 0 && after.length > 0;
-        energy.string = showEnergy
-          ? `${energyLine(judgement, before, after)}  ${judgement.energyAllowed ? "✓" : "✗"}`
-          : "";
-        energy.fill = judgement.energyAllowed ? ParticleZooColors.textColorProperty : ParticleZooColors.badProperty;
-      },
-    );
+        const weakOnly = result.key === "strangeness" && result.before !== result.after && result.conserved;
+        row.before.string = formatSigned(result.before);
+        row.after.string = formatSigned(result.after);
+        row.mark.string = complete ? (weakOnly ? "~" : result.conserved ? "✓" : "✗") : "";
+        row.mark.fill = weakOnly
+          ? ParticleZooColors.highlightProperty
+          : result.conserved
+            ? ParticleZooColors.goodProperty
+            : ParticleZooColors.badProperty;
+      });
+      // A lone product that cannot balance momentum fails whatever the energy, so it gets no ✓.
+      const energyMark = judgement.energyAllowed ? (judgement.momentumAllowed ? "✓" : "") : "✗";
+      energy.string = complete ? `${energyLine(judgement, before, after)}  ${energyMark}`.trim() : "";
+      energy.fill = judgement.energyAllowed ? ParticleZooColors.textColorProperty : ParticleZooColors.badProperty;
+    });
 
     super(
       new VBox({

@@ -40,7 +40,7 @@ export class HadronBuilderScreenView extends ScreenView {
     const strings = StringManager.getInstance().getHadronBuilderStrings();
     const a11y = StringManager.getInstance().getHadronBuilderA11yStrings();
 
-    const bag = new BagNode(model, HADRON_BUILDER.BAG_RADIUS, preferences);
+    const bag = new BagNode(model, HADRON_BUILDER.BAG_RADIUS, preferences, () => clearButton.focus());
     const dragLayer = new Node();
 
     const palette = new QuarkPaletteNode(model, dragLayer, (globalPoint) => {

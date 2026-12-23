@@ -35,6 +35,22 @@ describe("ConfinementModel", () => {
     expect(model.fragmentsProperty.value?.[1].meson?.id).toBe("pi0");
   });
 
+  it("reset restores the starting meson after a break", () => {
+    const model = new ConfinementModel();
+    model.presetProperty.value = "jpsi";
+    model.coulombProperty.value = true;
+    model.pull(1.5);
+    model.step(1);
+    model.reset();
+    expect(model.presetProperty.value).toBe("piPlus");
+    expect(model.coulombProperty.value).toBe(false);
+    expect(model.phaseProperty.value).toBe("bound");
+    expect(model.fragmentsProperty.value).toBeNull();
+    expect(model.sinceBreakProperty.value).toBe(0);
+    expect(model.separationProperty.value).toBe(0.4);
+    expect(model.separationProperty.range.max).toBeCloseTo(breakingSeparation(false), 9);
+  });
+
   it("a K⁺ breaks into a pion and a kaon", () => {
     const model = new ConfinementModel();
     model.presetProperty.value = "kPlus";

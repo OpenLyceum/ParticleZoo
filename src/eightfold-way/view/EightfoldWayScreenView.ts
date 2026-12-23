@@ -6,6 +6,7 @@ import { EIGHTFOLD_WAY_SCREEN_VIEW_SETTINGS } from "../../ParticleZooConstants.j
  * octet view hides the prediction tools: every octet member was known.
  */
 
+import { Multilink } from "scenerystack/axon";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
 import { Node, RichText, Text, VBox } from "scenerystack/scenery";
 import { ResetAllButton } from "scenerystack/scenery-phet";
@@ -19,6 +20,7 @@ import type { EightfoldWayModel } from "../model/EightfoldWayModel.js";
 import { EightfoldWayScreenSummaryContent } from "./EightfoldWayScreenSummaryContent.js";
 import { MassLadderNode } from "./MassLadderNode.js";
 import { MultipletDiagramNode } from "./MultipletDiagramNode.js";
+import { MultipletRowsListNode } from "./MultipletRowsListNode.js";
 import { PredictionPanel } from "./PredictionPanel.js";
 
 export type EightfoldWayScreenViewOptions = ScreenViewOptions;
@@ -102,14 +104,15 @@ export class EightfoldWayScreenView extends ScreenView {
       rightColumn.top = this.layoutBounds.minY + EIGHTFOLD.RIGHT_COLUMN_TOP;
     });
 
-    model.multipletProperty.link((multiplet) => {
+    Multilink.multilink([model.multipletProperty, model.revealedProperty], (multiplet, revealed) => {
       const decuplet = multiplet === "decuplet";
       rightColumn.visible = decuplet;
       yearNote.visible = decuplet;
+      omegaNote.visible = decuplet && revealed;
     });
-    model.revealedProperty.link((revealed) => {
-      omegaNote.visible = revealed;
-    });
+
+    // The diagram and mass ladder in words, for screen readers.
+    const rowsList = new MultipletRowsListNode(model);
 
     const resetAllButton = new ResetAllButton({
       ...FLAT_RESET_ALL_BUTTON_OPTIONS,
@@ -118,7 +121,7 @@ export class EightfoldWayScreenView extends ScreenView {
       bottom: this.layoutBounds.maxY - SCREEN_VIEW_MARGIN,
     });
 
-    this.children = [multipletGroup, yearNote, diagram, omegaNote, rightColumn, resetAllButton];
-    this.addChild(new Node({ pdomOrder: [multipletGroup, ...prediction.focusables, resetAllButton] }));
+    this.children = [multipletGroup, yearNote, diagram, omegaNote, rightColumn, rowsList, resetAllButton];
+    this.addChild(new Node({ pdomOrder: [multipletGroup, rowsList, ...prediction.focusables, resetAllButton] }));
   }
 }

@@ -5,7 +5,7 @@
  * diagram). Right: the ledger and the verdict.
  */
 
-import { Property, type TReadOnlyProperty } from "scenerystack/axon";
+import { DerivedProperty, Property, type TReadOnlyProperty } from "scenerystack/axon";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
 import { HBox, Node, Text, VBox } from "scenerystack/scenery";
 import { ResetAllButton } from "scenerystack/scenery-phet";
@@ -88,8 +88,8 @@ export class ReactionCourtScreenView extends ScreenView {
         return;
       }
       const key = (ids: readonly string[]) => ids.join(",");
-      const before = key(model.beforeProperty.value.map((p) => p.id));
-      const after = key(model.afterProperty.value.map((p) => p.id));
+      const before = key(model.reactionProperty.value.before.map((p) => p.id));
+      const after = key(model.reactionProperty.value.after.map((p) => p.id));
       const current = PRESETS.find(
         (p) => key(p.before.map(normalize)) === before && key(p.after.map(normalize)) === after,
       );
@@ -97,8 +97,7 @@ export class ReactionCourtScreenView extends ScreenView {
       presetChoiceProperty.value = current?.id ?? "none";
       syncingMenu = false;
     };
-    model.beforeProperty.lazyLink(syncPreset);
-    model.afterProperty.lazyLink(syncPreset);
+    model.reactionProperty.lazyLink(syncPreset);
 
     const sideGroup = new AquaRadioButtonGroup(
       model.sideProperty,
@@ -142,7 +141,7 @@ export class ReactionCourtScreenView extends ScreenView {
     });
 
     // ── reaction ──
-    const equation = new ReactionEquationNode(model);
+    const equation = new ReactionEquationNode(model, () => clearButton.focus());
     equation.boundsProperty.link(() => {
       equation.left = left + REACTION_COURT.EQUATION_LEFT_INSET;
       equation.top = topRow.bottom + REACTION_COURT.EQUATION_TOP_GAP;
@@ -161,11 +160,17 @@ export class ReactionCourtScreenView extends ScreenView {
     diagram.left = left;
     diagram.top = palette.top;
 
-    const diagramButtonLabel = new Text("", {
-      font: FONTS.CONTROL,
-      fill: LIGHT_SURFACE_TEXT_FILL,
-      maxWidth: REACTION_COURT.DIAGRAM_BUTTON_MAX_WIDTH,
-    });
+    const diagramButtonLabel = new Text(
+      new DerivedProperty(
+        [model.showDiagramProperty, strings.showDiagramStringProperty, strings.hideDiagramStringProperty],
+        (shown, showText, hideText) => (shown ? hideText : showText),
+      ),
+      {
+        font: FONTS.CONTROL,
+        fill: LIGHT_SURFACE_TEXT_FILL,
+        maxWidth: REACTION_COURT.DIAGRAM_BUTTON_MAX_WIDTH,
+      },
+    );
     const diagramButton = new RectangularPushButton({
       ...FLAT_PANEL_PUSH_BUTTON_OPTIONS,
       content: diagramButtonLabel,
@@ -175,9 +180,6 @@ export class ReactionCourtScreenView extends ScreenView {
     model.showDiagramProperty.link((show) => {
       palette.visible = !show;
       diagram.visible = show;
-      diagramButtonLabel.string = show
-        ? strings.hideDiagramStringProperty.value
-        : strings.showDiagramStringProperty.value;
     });
     model.diagramProperty.link((template) => {
       diagramButton.visible = template !== null;
@@ -215,6 +217,7 @@ export class ReactionCourtScreenView extends ScreenView {
           clearButton,
           equation,
           ...palette.buttons,
+          diagram.description,
           diagram.blanks,
           diagramButton,
           resetAllButton,

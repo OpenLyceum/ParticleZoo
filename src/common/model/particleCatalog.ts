@@ -97,6 +97,8 @@ const SPECS: Spec[] = [
   { id: "eta_c", symbol: "η_c", nameKey: "etaC", family: "meson", charge: 0, mass: 2983.9, spin2: 0, lifetime: 2.1e-23, contents: ["cC"] },
   { id: "B+", symbol: "B⁺", anti: "B⁻", nameKey: "bMeson", family: "meson", charge: 1, mass: 5279.3, spin2: 0, lifetime: 1.638e-12, contents: ["uB"], beauty: 1 },
   { id: "B0", symbol: "B⁰", anti: "B̄⁰", nameKey: "bMeson", family: "meson", charge: 0, mass: 5279.7, spin2: 0, lifetime: 1.519e-12, contents: ["dB"], beauty: 1 },
+  { id: "Bs0", symbol: "B_s⁰", anti: "B̄_s⁰", nameKey: "bsMeson", family: "meson", charge: 0, mass: 5366.9, spin2: 0, lifetime: 1.52e-12, contents: ["sB"], beauty: 1, strange: -1 },
+  { id: "Bc+", symbol: "B_c⁺", anti: "B_c⁻", nameKey: "bcMeson", family: "meson", charge: 1, mass: 6274.5, spin2: 0, lifetime: 5.1e-13, contents: ["cB"], beauty: 1, charm: 1 },
   // ── vector mesons (spin 1) ──
   { id: "rho+", symbol: "ρ⁺", anti: "ρ⁻", nameKey: "rho", family: "meson", charge: 1, mass: 775.3, spin2: 2, lifetime: 4.5e-24, contents: ["uD"] },
   { id: "rho0", symbol: "ρ⁰", nameKey: "rho", family: "meson", charge: 0, mass: 775.3, spin2: 2, lifetime: 4.5e-24, contents: ["uU", "dD"] },
@@ -116,6 +118,10 @@ const SPECS: Spec[] = [
   { id: "Xi0", symbol: "Ξ⁰", anti: "Ξ̄⁰", nameKey: "xi", family: "baryon", charge: 0, mass: 1314.86, spin2: 1, lifetime: 2.9e-10, contents: ["uss"], baryon: 1, strange: -2 },
   { id: "Xi-", symbol: "Ξ⁻", anti: "Ξ̄⁺", nameKey: "xi", family: "baryon", charge: -1, mass: 1321.71, spin2: 1, lifetime: 1.639e-10, contents: ["dss"], baryon: 1, strange: -2 },
   { id: "Lambda_c+", symbol: "Λ_c⁺", anti: "Λ̄_c⁻", nameKey: "lambdaC", family: "baryon", charge: 1, mass: 2286.5, spin2: 1, lifetime: 2.0e-13, contents: ["udc"], baryon: 1, charm: 1 },
+  { id: "Xi_c+", symbol: "Ξ_c⁺", anti: "Ξ̄_c⁻", nameKey: "xiC", family: "baryon", charge: 1, mass: 2467.7, spin2: 1, lifetime: 4.53e-13, contents: ["usc"], baryon: 1, charm: 1, strange: -1 },
+  { id: "Xi_c0", symbol: "Ξ_c⁰", anti: "Ξ̄_c⁰", nameKey: "xiC", family: "baryon", charge: 0, mass: 2470.4, spin2: 1, lifetime: 1.5e-13, contents: ["dsc"], baryon: 1, charm: 1, strange: -1 },
+  { id: "Omega_c0", symbol: "Ω_c⁰", anti: "Ω̄_c⁰", nameKey: "omegaC", family: "baryon", charge: 0, mass: 2695.2, spin2: 1, lifetime: 2.73e-13, contents: ["ssc"], baryon: 1, charm: 1, strange: -2 },
+  { id: "Lambda_b0", symbol: "Λ_b⁰", anti: "Λ̄_b⁰", nameKey: "lambdaB", family: "baryon", charge: 0, mass: 5619.6, spin2: 1, lifetime: 1.471e-12, contents: ["udb"], baryon: 1, beauty: -1 },
   // ── baryon decuplet (spin 3/2) ──
   { id: "Delta++", symbol: "Δ⁺⁺", anti: "Δ̄⁻⁻", nameKey: "delta", family: "baryon", charge: 2, mass: 1232, spin2: 3, lifetime: 5.6e-24, contents: ["uuu"], baryon: 1 },
   { id: "Delta+", symbol: "Δ⁺", anti: "Δ̄⁻", nameKey: "delta", family: "baryon", charge: 1, mass: 1232, spin2: 3, lifetime: 5.6e-24, contents: ["uud"], baryon: 1 },
