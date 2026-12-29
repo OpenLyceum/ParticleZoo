@@ -121,6 +121,7 @@ export class ConfinementScreenView extends ScreenView {
       ...PARTICLE_ZOO_SLIDER_OPTIONS,
       trackSize: new Dimension2(CONFINEMENT.SLIDER_TRACK_WIDTH, PARTICLE_ZOO_SLIDER_OPTIONS.trackSize.height),
       keyboardStep: CONFINEMENT.SLIDER_KEYBOARD_STEP,
+      shiftKeyboardStep: CONFINEMENT.SLIDER_SHIFT_KEYBOARD_STEP,
       enabledProperty: new DerivedProperty([model.phaseProperty], (phase) => phase === "bound"),
       accessibleName: a11y.controls.separationStringProperty,
     });

@@ -97,6 +97,7 @@ export class PredictionPanel extends ParticleZooPanel {
       sliderOptions: {
         ...PARTICLE_ZOO_NUMBER_CONTROL_OPTIONS.sliderOptions,
         keyboardStep: EIGHTFOLD.MASS_DELTA,
+        shiftKeyboardStep: EIGHTFOLD.MASS_DELTA,
         constrainValue: (m: number) => roundSymmetric(m / EIGHTFOLD.MASS_DELTA) * EIGHTFOLD.MASS_DELTA,
       },
       accessibleName: a11y.controls.massStringProperty,
